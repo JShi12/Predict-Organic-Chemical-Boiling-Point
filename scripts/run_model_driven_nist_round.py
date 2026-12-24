@@ -5,7 +5,7 @@ hand-written rule (polar area >= 40 or rotatable bonds >= 14), a selector
 model trained on the literature compounds picks which PubChem candidates to
 look up next. The default selector is the bootstrap XGBoost ensemble, which
 beat the GP in the retrospective simulation and tracked the production
-ensemble's errors better (see Active_Learning.ipynb); --selector
+ensemble's errors better (see 02_Active_Learning.ipynb); --selector
 gp_uncertainty uses the GP instead. The candidate pool uses only the
 NIST-likely-name filter, with no chemical-region filter, so the model is
 free to look outside the region the rule chose.
