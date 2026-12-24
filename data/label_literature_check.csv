@@ -1,0 +1,32 @@
+cmpdname,published,t_low_k,t_high_k,pressure_mmhg,source,url,note,retrieved
+"1,2,3-Butanetriol",175 °C/27 mmHg,448.15,448.15,27.0,TCI Chemicals (B0918),https://www.tcichemicals.com/p/B0918,,2026-12-21
+"1,2-Heptanediol",130 °C / 11mmHg,403.15,403.15,11.0,ChemicalBook,https://www.chemicalbook.com/CASEN_3710-31-4.htm,,2026-12-21
+"1,8-Octanediol",445.2 K at 0.027 bar,445.2,445.2,20.3,"NIST WebBook (Weast and Grasselli, 1989)",https://webbook.nist.gov/cgi/cbook.cgi?ID=C629414&Mask=4,,2026-12-21
+"2-Butene-1,4-diol",404.7 K at 0.016 bar,404.7,404.7,12.0,"NIST WebBook (Aldrich Chemical Company Inc., 1990)",https://webbook.nist.gov/cgi/cbook.cgi?ID=C110645&Mask=4,isomer not specified,2026-12-22
+"2-Butene-1,4-diol",141-149 °C at 20 mm Hg,414.15,422.15,20.0,"HSDB, via PubChem CID 8065",https://pubchem.ncbi.nlm.nih.gov/compound/8065#section=Boiling-Point,isomer not specified,2026-12-21
+"2-Butene-1,4-diol",234 °C at 760 mmHg,507.15,507.15,760.0,"DOE PAC database, via PubChem CID 8065",https://pubchem.ncbi.nlm.nih.gov/compound/8065#section=Boiling-Point,isomer not specified,2026-12-21
+"3,6,9,12,15,18-Hexaoxaicosane-1,20-diol",244 °C/0.6 mmHg,517.15,517.15,0.6,TCI Chemicals (H1045),https://www.tcichemicals.com/BR/en/p/H1045,heptaethylene glycol,2026-12-21
+"3,9-Diethyl-6-tridecanol",582.15 K,582.15,582.15,760.0,"NIST WebBook (Anonymous, 1958)",https://webbook.nist.gov/cgi/cbook.cgi?ID=C123240&Mask=4,,2026-12-21
+3-Octyn-1-ol,95 °C/14 mmHg,368.15,368.15,14.0,TCI Chemicals (O0141),https://www.tcichemicals.com/MX/en/p/O0141,,2026-12-21
+3-Octyn-1-ol,379. K at 0.12 bar,379.0,379.0,90.0,"NIST WebBook (Farchan Laboratories, 1990)",https://webbook.nist.gov/cgi/cbook.cgi?ID=C14916804&Mask=4,,2026-12-21
+Didodecylamine,265 °C/27 mmHg,538.15,538.15,27.0,TCI Chemicals (D0267),https://tcichemicals.com/SG/en/p/D0267,,2026-12-21
+Hexaethylene glycol,217 °C/4 mmHg,490.15,490.15,4.0,TCI Chemicals (H1432),https://www.tcichemicals.com/OP/en/p/H1432,,2026-12-21
+N-Methyldioctylamine,bp 162-165 °C/15 mmHg (lit.),435.15,438.15,15.0,Sigma-Aldrich (42430),https://www.sigmaaldrich.com/IN/en/product/aldrich/42430,,2026-12-21
+N-Methyldioctylamine,436.7 K at 0.020 bar,436.7,436.7,15.0,"NIST WebBook (Weast and Grasselli, 1989)",https://webbook.nist.gov/cgi/cbook.cgi?ID=C4455269&Mask=4,,2026-12-21
+Nerolidol,385. to 387. K at 0.001 bar,385.0,387.0,0.8,"NIST WebBook (Frinton Laboratories Inc., 1986)",https://webbook.nist.gov/cgi/cbook.cgi?ID=C7212444&Mask=4,,2026-12-21
+Nerolidol,387.2 K at 0.001 bar,387.2,387.2,0.8,"NIST WebBook (Aldrich Chemical Company Inc., 1990)",https://webbook.nist.gov/cgi/cbook.cgi?ID=C7212444&Mask=4,,2026-12-21
+Nerolidol,bp3 122°,395.15,395.15,3.0,"The Merck Index, via DrugFuture",https://drugfuture.com/chemdata/Nerolidol.html,cis/trans mixture,2026-12-22
+Nerolidol,263-266 °C at 1013 hPa,536.15,539.15,759.8,"Sigma-Aldrich, via Avantor",https://www.avantorsciences.com/nl/en/product/17443373/nerolidol-cis-and-trans-mixture-for-synthesis-sigma-aldrich,cis/trans mixture,2026-12-22
+Non-3-yn-1-ol,111-112 °C/20 mm Hg (lit.),384.15,385.15,20.0,ChemicalBook,https://chemicalbook.com/CASEN_31333-13-8.htm,,2026-12-21
+Non-3-yn-1-ol,384. to 385. K at 0.027 bar,384.0,385.0,20.3,"NIST WebBook (Farchan Laboratories, 1990)",https://webbook.nist.gov/cgi/cbook.cgi?ID=C31333138&Mask=4,,2026-12-21
+Non-3-yn-1-ol,384.7 K at 0.027 bar,384.7,384.7,20.3,"NIST WebBook (Aldrich Chemical Company Inc., 1990)",https://webbook.nist.gov/cgi/cbook.cgi?ID=C31333138&Mask=4,,2026-12-21
+Octamylamine,bp7 100-101°,373.15,374.15,7.0,"The Merck Index, via DrugFuture",https://www.drugfuture.com/chemdata/octamylamine.html,,2026-12-21
+Squalane,176 °C at 7 Pa,449.15,449.15,0.05,Wikipedia,https://en.wikipedia.org/wiki/Squalane,,2026-12-21
+Squalane,470 °C at 1013 hPa,743.15,743.15,759.8,Avantor (Merck 740449),https://www.avantorsciences.com/uk/en/product/740449/squalane-for-synthesis-sigma-aldrich,conflicts with the 350 °C other suppliers give,2026-12-21
+Tridodecylamine,220-228 °C/0.03 mmHg (lit.),493.15,501.15,0.03,ChemicalBook,https://chemicalbook.com/CASEN_102-87-4.htm,,2026-12-21
+Tridodecylamine,296 °C/1 mmHg,569.15,569.15,1.0,TCI Chemicals (T3519),https://www.tcichemicals.com/US/en/p/T3519,,2026-12-21
+Tris(2-aminoethyl)amine,bp 114 °C/15 mmHg (lit.),387.15,387.15,15.0,Sigma-Aldrich (225630),https://www.sigmaaldrich.com/product/aldrich/225630,,2026-12-21
+Tris(2-methylallyl)amine,357.2 K at 0.020 bar,357.2,357.2,15.0,"NIST WebBook (Aldrich Chemical Company Inc., 1990)",https://webbook.nist.gov/cgi/cbook.cgi?ID=C6321400&Mask=4,,2026-12-21
+"cis-2-Butene-1,4-Diol",405.2 K at 0.021 bar,405.2,405.2,15.8,"NIST WebBook (Weast and Grasselli, 1989)",https://webbook.nist.gov/cgi/cbook.cgi?ID=C6117802&Mask=4,,2026-12-21
+"cis-2-Butene-1,4-Diol",508.2 K,508.2,508.2,760.0,"NIST WebBook (Weast and Grasselli, 1989)",https://webbook.nist.gov/cgi/cbook.cgi?ID=C6117802&Mask=4,,2026-12-21
+n-Methyloctan-1-amine,68.0°C (8.0 mmHg),341.15,341.15,8.0,"Thermo Scientific, via Fisher Scientific (AC32562100)",https://www.fishersci.com/shop/products/n-methyloctylamine-98-thermo-scientific/AC32562100,N-methyloctylamine,2026-12-21
