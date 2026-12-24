@@ -1,3 +1,5 @@
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -111,13 +113,16 @@ def test_learning_curve_tasks_are_nested_inside_training_and_share_test_folds():
     df = pd.read_csv(path)
     tasks = study.learning_curve_tasks(df)
     assert len(tasks) == 5 * 3 * 3
+    # labels excluded after the subsets were drawn are dropped from them, not replaced
+    with open("results/representation_study/splits_config.json") as f:
+        n_late = json.load(f)["late_exclusions"]["n_dropped"]
     grp = df["structure_group"].to_numpy()
     by = {(t["fold"], t["draw"], t["size"]): t for t in tasks}
     for (k, d, n), t in by.items():
         fold_train = np.flatnonzero(df["fold_r0"].to_numpy() != k)
         assert set(t["train"]) <= set(fold_train)
         assert np.array_equal(t["test"], np.flatnonzero(df["fold_r0"].to_numpy() == k))
-        assert n <= len(t["train"]) <= n + 5                        # whole groups can overshoot slightly
+        assert n - n_late <= len(t["train"]) <= n + 5               # whole groups can overshoot slightly
         assert not set(grp[t["train"]]) & set(grp[t["test"]])
         for smaller in (100, 250):
             if smaller < n:

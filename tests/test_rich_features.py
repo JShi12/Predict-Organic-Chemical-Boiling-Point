@@ -117,9 +117,9 @@ def test_run_outer_fold_never_tunes_on_outer_test_rows(monkeypatch):
     seen_sizes = []
     original = v._tune
 
-    def spy(model, X_fit, y_fit, strat, n_inner, n_iter, random_state):
+    def spy(model, X_fit, y_fit, strat, n_inner, n_iter, random_state, **kwargs):
         seen_sizes.append(len(X_fit))
-        return original(model, X_fit, y_fit, strat, n_inner, n_iter, random_state)
+        return original(model, X_fit, y_fit, strat, n_inner, n_iter, random_state, **kwargs)
 
     monkeypatch.setattr(v, "_tune", spy)
     preds, rows = run_outer_fold(X, y, families, families, train_idx, test_idx, "toy", 0, 0,
@@ -131,6 +131,40 @@ def test_run_outer_fold_never_tunes_on_outer_test_rows(monkeypatch):
     ens = preds[preds["model"] == "ensemble"].set_index("row")["y_pred"]
     members = preds[preds["model"] != "ensemble"].groupby("row")["y_pred"].mean()
     np.testing.assert_allclose(ens.sort_index(), members.sort_index())
+
+
+def test_grouped_inner_folds_never_split_a_group(monkeypatch):
+    import boiling_point.validation as v
+    X, y, families = _synthetic()
+    groups = np.arange(len(y)) // 3          # e.g. three stereoisomers per structure
+    _, _, train_idx, test_idx = outer_splits(families, n_splits=5, n_repeats=1)[0]
+    seen = []
+    original = v._inner_cv
+
+    def spy(strat, n_splits, random_state, groups=None):
+        folds = original(strat, n_splits, random_state, groups)
+        seen.append((groups, folds))
+        return folds
+
+    monkeypatch.setattr(v, "_inner_cv", spy)
+    run_outer_fold(X, y, families, families, train_idx, test_idx, "toy", 0, 0, n_inner=3, n_iter=2, groups=groups)
+    fit_final_model("xgboost", X, y, families, n_inner=3, n_iter=2, groups=groups)
+
+    assert len(seen) == 4                      # three models in the fold, one final model
+    for g, folds in seen[:3]:
+        np.testing.assert_array_equal(g, groups[train_idx])   # the training rows' groups, in order
+    for g, folds in seen:
+        for tr, te in folds:
+            assert not set(g[tr]) & set(g[te])
+
+
+def test_inner_folds_stay_ungrouped_without_groups():
+    from boiling_point.validation import _inner_cv
+    strat = np.array(["x", "y"] * 30)
+    folds = _inner_cv(strat, 3, 0)
+    expected = StratifiedKFold(3, shuffle=True, random_state=0).split(np.zeros(60), strat)
+    for (tr, te), (tr2, te2) in zip(folds, expected):
+        np.testing.assert_array_equal(te, te2)
 
 
 def test_per_family_models_only_for_large_families_and_reproducible():

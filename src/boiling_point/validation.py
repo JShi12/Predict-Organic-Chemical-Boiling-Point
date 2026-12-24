@@ -28,7 +28,7 @@ from sklearn.ensemble import VotingRegressor
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.feature_selection import VarianceThreshold
 from sklearn.linear_model import Ridge
-from sklearn.model_selection import RandomizedSearchCV, RepeatedStratifiedKFold, StratifiedKFold
+from sklearn.model_selection import RandomizedSearchCV, RepeatedStratifiedKFold, StratifiedGroupKFold, StratifiedKFold
 from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -81,9 +81,15 @@ def make_search(model: str, inner_cv, n_iter: int, random_state: int = 0,
                               scoring=scoring, random_state=random_state, n_jobs=1)
 
 
-def _inner_cv(strat_train, n_splits, random_state):
-    return list(StratifiedKFold(n_splits, shuffle=True, random_state=random_state)
-                .split(np.zeros(len(strat_train)), strat_train))
+def _inner_cv(strat_train, n_splits, random_state, groups=None):
+    """Inner (tuning) folds, stratified by family. With `groups` (e.g. a
+    structure's stereoisomers), each group stays in one fold, as in grouped
+    outer folds, so tuning can't reward memorising a stereoisomer's label."""
+    if groups is None:
+        return list(StratifiedKFold(n_splits, shuffle=True, random_state=random_state)
+                    .split(np.zeros(len(strat_train)), strat_train))
+    return list(StratifiedGroupKFold(n_splits, shuffle=True, random_state=random_state)
+                .split(np.zeros(len(strat_train)), strat_train, groups))
 
 
 def _rmse(y, p):
@@ -122,8 +128,8 @@ def refit_best(estimator, cv_results: dict, X, y) -> Tuned:
     raise ValueError("no candidate could be refitted on the full training data")
 
 
-def _tune(model, X, y, strat, n_inner, n_iter, random_state, scoring=SELECTION_SCORING) -> Tuned:
-    search = make_search(model, _inner_cv(strat, n_inner, random_state), n_iter, random_state, scoring)
+def _tune(model, X, y, strat, n_inner, n_iter, random_state, scoring=SELECTION_SCORING, groups=None) -> Tuned:
+    search = make_search(model, _inner_cv(strat, n_inner, random_state, groups), n_iter, random_state, scoring)
     search.set_params(refit=False)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", ConvergenceWarning)
@@ -132,23 +138,27 @@ def _tune(model, X, y, strat, n_inner, n_iter, random_state, scoring=SELECTION_S
 
 
 def run_outer_fold(X, y, strat, families, train_idx, test_idx, feature_set: str, repeat: int, fold: int,
-                   n_inner: int = 3, n_iter: int = 25, per_family_min: int = None, random_state: int = 0):
+                   n_inner: int = 3, n_iter: int = 25, per_family_min: int = None, random_state: int = 0,
+                   groups=None):
     """Tune and evaluate every model on one outer fold.
 
     Returns (predictions, fold_rows): out-of-fold predictions per compound
     and model, and per-model fold summaries (train/test RMSE, tuned params).
     per_family_min: if set, also train XGBoost separately for each family
     with at least this many training compounds ('xgboost_per_family').
+    groups: one group label per row (e.g. structure groups); if given, the
+    inner tuning folds keep each group together (see _inner_cv).
     """
     X = np.asarray(X, dtype=float)
     y = np.asarray(y, dtype=float)
     families = np.asarray(families)
     strat = np.asarray(strat)
     X_tr, y_tr, X_te = X[train_idx], y[train_idx], X[test_idx]
+    g_tr = None if groups is None else np.asarray(groups)[train_idx]
 
     preds, fold_rows, train_preds = {}, [], {}
     for model in BASE_MODELS:
-        search = _tune(model, X_tr, y_tr, strat[train_idx], n_inner, n_iter, random_state)
+        search = _tune(model, X_tr, y_tr, strat[train_idx], n_inner, n_iter, random_state, groups=g_tr)
         preds[model] = search.predict(X_te)
         train_preds[model] = search.predict(X_tr)
         fold_rows.append({"model": model, "params": json.dumps(search.best_params_, default=str),
@@ -166,7 +176,7 @@ def run_outer_fold(X, y, strat, families, train_idx, test_idx, feature_set: str,
             if fam_train.sum() < per_family_min:
                 continue
             search = _tune("xgboost", X_tr[fam_train], y_tr[fam_train], strat[train_idx][fam_train],
-                           n_inner, n_iter, random_state)
+                           n_inner, n_iter, random_state, groups=None if g_tr is None else g_tr[fam_train])
             fam_test = families[test_idx] == family
             if fam_test.any():
                 per_family[fam_test] = search.predict(X_te[fam_test])
@@ -213,14 +223,17 @@ def fold_metrics(predictions: pd.DataFrame, hard_mask=None) -> pd.DataFrame:
             .apply(summarise, include_groups=False).reset_index())
 
 
-def fit_final_model(model: str, X, y, strat, n_inner: int = 5, n_iter: int = 25, random_state: int = 0):
+def fit_final_model(model: str, X, y, strat, n_inner: int = 5, n_iter: int = 25, random_state: int = 0,
+                    groups=None):
     """Run a recipe's tuning on all the data and fit the final model.
     For the ensemble, each member is tuned on all the data and the tuned
-    members are averaged (VotingRegressor). Returns (fitted model, params)."""
+    members are averaged (VotingRegressor). groups: as in run_outer_fold.
+    Returns (fitted model, params)."""
     X = np.asarray(X, dtype=float)
     y = np.asarray(y, dtype=float)
     members = [model] if model in BASE_MODELS else list(BASE_MODELS)
-    tuned = {m: _tune(m, X, y, np.asarray(strat), n_inner, n_iter, random_state) for m in members}
+    groups = None if groups is None else np.asarray(groups)
+    tuned = {m: _tune(m, X, y, np.asarray(strat), n_inner, n_iter, random_state, groups=groups) for m in members}
     params = {m: s.best_params_ for m, s in tuned.items()}
     if model in BASE_MODELS:
         return tuned[model].best_estimator_, params
