@@ -146,6 +146,11 @@ data/compound_property_from_PubChem.csv
 docs/active_learning_plan.md
 docs/rich_features_plan.md
 docs/representation_study_plan.md
+docs/assistant_plan.md
+docs/label_corrections_plan.md
 
 # Embedding caches (rebuilt by scripts/build_representations.py)
 data/cache/
+
+# The assistant's live NIST and PubChem lookups (rebuilt on demand)
+data/assistant_cache/

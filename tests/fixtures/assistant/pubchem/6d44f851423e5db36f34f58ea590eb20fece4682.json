@@ -1,0 +1,1 @@
+{"url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/propanol/property/SMILES,InChIKey,Title/JSON", "status": 200, "json": {"PropertyTable": {"Properties": [{"CID": 1031, "SMILES": "CCCO", "InChIKey": "BDERNNFJNOPAEC-UHFFFAOYSA-N", "Title": "1-Propanol"}]}}}

@@ -1,0 +1,1 @@
+{"url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/isopropanol/property/SMILES,InChIKey,Title/JSON", "status": 200, "json": {"PropertyTable": {"Properties": [{"CID": 3776, "SMILES": "CC(C)O", "InChIKey": "KFZMGEQAYNKOFK-UHFFFAOYSA-N", "Title": "Isopropanol"}]}}}

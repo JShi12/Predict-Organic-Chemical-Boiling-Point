@@ -7,9 +7,11 @@ Not affiliated with, maintained by, or endorsed by NIST. Respects the
 5-second crawl-delay from NIST's robots.txt (see CRAWL_DELAY_SECONDS).
 """
 import csv
+import datetime
 import time
 
 import nistchempy as nist
+import numpy as np
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
@@ -81,7 +83,9 @@ def parse_boiling_point_table(html: str) -> list:
 
 
 def resolve_compound_id(name: str):
-    """Look up a compound's NIST WebBook ID by name. Returns None if not found."""
+    """Look up a compound's NIST WebBook ID by name. Returns None if not found.
+    A name that matches several species (a result list, not a compound page)
+    also returns None: a name alone can't say which species is meant."""
     search = nist.run_search(name, "name", use_SI=True)
     if not search.compounds:
         return None
@@ -90,8 +94,11 @@ def resolve_compound_id(name: str):
 
 
 def fetch_boiling_point(compound_id: str) -> list:
-    """Fetch normal boiling point measurements (K) for a NIST compound ID."""
+    """Fetch normal boiling point measurements (K) for a NIST compound ID. An
+    HTTP error (e.g. 429 or 503) raises rather than reading as "no table", so
+    callers record an error, not "no boiling point"."""
     response = requests.get(NIST_TBOIL_URL.format(compound_id=compound_id), timeout=15)
+    response.raise_for_status()
     return parse_boiling_point_table(response.text)
 
 
@@ -121,23 +128,80 @@ def scrape_boiling_points(names, output_path: str, crawl_delay: float = CRAWL_DE
             f.flush()
 
 
+# nistchempy's message when the HTTP request itself failed (status >= 400 after retries)
+SEARCH_FAILED = "Search request failed."
+MAX_SPECIES = 3  # listed species whose boiling-point tables an InChI lookup reads
+
+
+def found_compound_ids(search) -> list:
+    """Every NIST ID a search found, in NIST's order. A search that matches one
+    species goes straight to its page (nistchempy fills `compounds` and
+    `compound_ids`); one that matches several returns a result list, whose IDs
+    nistchempy keeps in `compound_ids` only. Several species can share an
+    InChI, e.g. 1-nonanol (C143088) and the generic entry "Nonanol"
+    (C28473214)."""
+    ids = list(getattr(search, "compound_ids", None) or [])
+    if not ids:
+        ids = [getattr(c, "ID", None) or getattr(c, "compound_id", None) for c in getattr(search, "compounds", [])]
+    return [i for i in ids if i]
+
+
 def lookup_all_boiling_points_by_inchi(inchi: str, crawl_delay: float = CRAWL_DELAY_SECONDS):
     """Every NIST normal-boiling-point measurement (K) for the compound with
     this InChI, sleeping crawl_delay after each request. Searching by InChI
     pins the exact structure, which a name search can't guarantee.
+
+    When NIST lists several species for the InChI, reads the boiling-point
+    table of each (up to MAX_SPECIES) and keeps the one with the most
+    measurements, ties going to NIST's order. "not_found" needs NIST's
+    not-found page; a failed request or an unexpected empty page is an error,
+    so a rerun retries it rather than recording that NIST lacks the compound.
     Returns (compound_id, values, status), status as in lookup_boiling_point."""
     try:
         search = nist.run_search(inchi, "inchi", use_SI=True)
         time.sleep(crawl_delay)
-        if not search.compounds:
-            return "", [], "not_found"
-        compound = search.compounds[0]
-        compound_id = getattr(compound, "ID", None) or getattr(compound, "compound_id", None)
-        values = fetch_boiling_point(compound_id)
-        time.sleep(crawl_delay)
-        return compound_id, values, "found" if values else "no_boiling_point"
+        ids = found_compound_ids(search)
+        if not ids:
+            message = " ".join(str(getattr(search, "message", "") or "").split())
+            if getattr(search, "success", True) is False and message and message != SEARCH_FAILED:
+                return "", [], "not_found"
+            return "", [], f"error:no compound listed and no not-found page ({message or 'empty result'})"
+        best_id, best = ids[0], []
+        for compound_id in ids[:MAX_SPECIES]:
+            values = fetch_boiling_point(compound_id)
+            time.sleep(crawl_delay)
+            if len(values) > len(best):
+                best_id, best = compound_id, values
+        return best_id, best, "found" if best else "no_boiling_point"
     except Exception as e:
         return "", [], f"error:{e}"
+
+
+def research_rows(path: str, statuses=("not_found",), retry_after: float = 30.0,
+                  crawl_delay: float = CRAWL_DELAY_SECONDS) -> int:
+    """Search NIST again, by each row's own InChI, for every row of a lookup
+    CSV (columns inchi, nist_id, status, n_measurements, nist_values,
+    nist_median, optionally retrieved) whose status is in `statuses`, and
+    replace those rows' result columns in place. Other rows stay byte for
+    byte; the file is saved after each row (CRLF line endings, as csv.writer
+    wrote it), so an interruption loses at most one search. An error is
+    retried once after retry_after seconds. Returns the number searched."""
+    rows = pd.read_csv(path, dtype=str, keep_default_na=False)
+    todo = rows.index[rows["status"].str.split(":").str[0].isin(statuses)]
+    print(f"searching again {len(todo)} rows of {path} with status in {list(statuses)}", flush=True)
+    for n, i in enumerate(todo, 1):
+        nist_id, values, status = lookup_all_boiling_points_by_inchi(rows.at[i, "inchi"], crawl_delay)
+        if status.startswith("error"):
+            time.sleep(retry_after)
+            nist_id, values, status = lookup_all_boiling_points_by_inchi(rows.at[i, "inchi"], crawl_delay)
+        rows.loc[i, ["nist_id", "status", "n_measurements", "nist_values", "nist_median"]] = [
+            nist_id, status.replace("\n", " ")[:200], str(len(values)), ";".join(f"{v:g}" for v in values),
+            str(round(float(np.median(values)), 2)) if values else ""]
+        if "retrieved" in rows:
+            rows.loc[i, "retrieved"] = datetime.date.today().isoformat()
+        rows.to_csv(path, index=False, lineterminator="\r\n")
+        print(f"{n}/{len(todo)} {rows.at[i, 'cmpdname']}: {status[:60]} {len(values)}", flush=True)
+    return len(todo)
 
 
 def lookup_boiling_point(name: str, crawl_delay: float = CRAWL_DELAY_SECONDS) -> list:

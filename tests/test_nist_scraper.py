@@ -60,10 +60,13 @@ def test_lookup_all_boiling_points_by_inchi_keeps_every_value(monkeypatch):
     from types import SimpleNamespace
     from boiling_point import nist_scraper
     searches = []
+    page = SimpleNamespace(compound_ids=["C71363"], compounds=[SimpleNamespace(ID="C71363")], success=True, message="")
+    # what nistchempy returns for NIST's not-found page: no IDs, success False, the page header as message
+    missing = SimpleNamespace(compound_ids=[], compounds=[], success=False, message="NIST Chemistry\n  WebBook , SRD 69")
 
     def fake_search(identifier, search_type, use_SI=True):
         searches.append((identifier, search_type))
-        return SimpleNamespace(compounds=[SimpleNamespace(ID="C71363")] if identifier == "InChI=found" else [])
+        return page if identifier == "InChI=found" else missing
 
     monkeypatch.setattr(nist_scraper.nist, "run_search", fake_search)
     monkeypatch.setattr(nist_scraper, "fetch_boiling_point", lambda cid: [390.8, 390.7, 355.7])
@@ -72,3 +75,67 @@ def test_lookup_all_boiling_points_by_inchi_keeps_every_value(monkeypatch):
         ("C71363", [390.8, 390.7, 355.7], "found")
     assert nist_scraper.lookup_all_boiling_points_by_inchi("InChI=missing", crawl_delay=0) == ("", [], "not_found")
     assert searches[0] == ("InChI=found", "inchi")
+
+
+def test_inchi_matching_several_species_keeps_the_best_measured(monkeypatch):
+    """A result list (IDs in compound_ids, nothing loaded) is not 'not found':
+    the listed species with the most measurements wins, ties to NIST's order."""
+    from types import SimpleNamespace
+    from boiling_point import nist_scraper
+    listing = SimpleNamespace(compound_ids=["C143088", "C28473214"], compounds=[], success=True, message="")
+    monkeypatch.setattr(nist_scraper.nist, "run_search", lambda identifier, search_type, use_SI=True: listing)
+    tables = {"C143088": [486.0, 487.0], "C28473214": [485.0]}
+    monkeypatch.setattr(nist_scraper, "fetch_boiling_point", lambda cid: tables[cid])
+    assert nist_scraper.lookup_all_boiling_points_by_inchi("InChI=1S/C9H20O", crawl_delay=0) == \
+        ("C143088", [486.0, 487.0], "found")
+    tables.update({"C143088": [], "C28473214": [485.0]})
+    assert nist_scraper.lookup_all_boiling_points_by_inchi("InChI=1S/C9H20O", crawl_delay=0) == \
+        ("C28473214", [485.0], "found")
+    tables.update({"C143088": [486.0], "C28473214": [485.0]})
+    assert nist_scraper.lookup_all_boiling_points_by_inchi("InChI=1S/C9H20O", crawl_delay=0)[0] == "C143088"
+
+
+def test_inchi_lookup_failure_is_an_error_not_a_miss(monkeypatch):
+    """A failed request, or an empty page without NIST's not-found text, must be
+    retried, never recorded as 'NIST lacks this compound'."""
+    from types import SimpleNamespace
+    from boiling_point import nist_scraper
+    for result in (SimpleNamespace(compound_ids=[], compounds=[], success=False, message=nist_scraper.SEARCH_FAILED),
+                   SimpleNamespace(compound_ids=[], compounds=[], success=True, message="")):
+        monkeypatch.setattr(nist_scraper.nist, "run_search", lambda identifier, search_type, use_SI=True: result)
+        nist_id, values, status = nist_scraper.lookup_all_boiling_points_by_inchi("InChI=x", crawl_delay=0)
+        assert (nist_id, values) == ("", []) and status.startswith("error:")
+
+
+def test_research_rows_replaces_only_the_selected_rows_in_place(monkeypatch, tmp_path):
+    from boiling_point import nist_scraper
+    path = tmp_path / "lookups.csv"
+    original = ("cmpdname,inchi,nist_id,status,n_measurements,nist_values,nist_median,retrieved\r\n"
+                "Octane,InChI=octane,C111659,found,2,398.8;398.7,398.75,2026-11-01\r\n"
+                "1-Nonanol,InChI=nonanol,,not_found,0,,,2026-11-01\r\n"
+                "Ghost,InChI=ghost,,not_found,0,,,2026-11-01\r\n")
+    path.write_bytes(original.encode())
+    results = {"InChI=nonanol": ("C143088", [486.0, 487.0], "found"), "InChI=ghost": ("", [], "not_found")}
+    monkeypatch.setattr(nist_scraper, "lookup_all_boiling_points_by_inchi", lambda inchi, delay=0: results[inchi])
+    assert nist_scraper.research_rows(str(path), retry_after=0) == 2
+    lines = path.read_bytes().decode().split("\r\n")
+    assert lines[1] == "Octane,InChI=octane,C111659,found,2,398.8;398.7,398.75,2026-11-01"      # untouched
+    assert lines[2].startswith("1-Nonanol,InChI=nonanol,C143088,found,2,486;487,486.5,")
+    assert lines[3].startswith("Ghost,InChI=ghost,,not_found,0,,,")
+
+
+def test_http_error_on_the_boiling_point_page_is_an_error(monkeypatch):
+    import requests
+    from types import SimpleNamespace
+    from boiling_point import nist_scraper
+
+    class Busy:
+        text = "<html>Service Unavailable</html>"
+        def raise_for_status(self):
+            raise requests.HTTPError("503 Server Error")
+
+    page = SimpleNamespace(compound_ids=["C71363"], compounds=[], success=True, message="")
+    monkeypatch.setattr(nist_scraper.nist, "run_search", lambda identifier, search_type, use_SI=True: page)
+    monkeypatch.setattr(nist_scraper.requests, "get", lambda url, timeout=15: Busy())
+    nist_id, values, status = nist_scraper.lookup_all_boiling_points_by_inchi("InChI=x", crawl_delay=0)
+    assert status.startswith("error:") and "503" in status
