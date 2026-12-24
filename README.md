@@ -9,7 +9,8 @@ Predicting the normal boiling point of organic compounds from molecular structur
 - honest evaluation;
 - an audit of which training labels are real measurements;
 - active learning and Bayesian optimisation to decide which experiments to run next;
-- a pre-registered test of whether a pretrained chemical language model beats conventional features.
+- a pre-registered test of whether a pretrained chemical language model beats conventional features;
+- an assistant that researchers can ask for boiling points, with sources, 90% intervals and a validated domain.
 
 On the 1,236 compounds with measured boiling points, the best model reaches **8.0 ± 0.5 K mean absolute error (16.4 ± 4.6 K RMSE)** under nested, family-stratified cross-validation. Choosing experiments with Bayesian optimisation finds **71% of the compounds that meet a boiling-point spec after measuring only 12% of the candidates**.
 
@@ -23,6 +24,7 @@ On the 1,236 compounds with measured boiling points, the best model reaches **8.
 | 4. [`04_Label_Audit.ipynb`](04_Label_Audit.ipynb) | Which labels are real measurements? | Of 1,588 labels, 327 are Joback estimates rather than measurements. 58 involve >20 heavy atoms, where Joback shows substantial positive bias in our dataset. 25 more fail independent checks, 14 of them boiling points measured at reduced pressure. On the 1,236 measured labels, the best model reaches **8.0 K MAE**. |
 | 5. [`05_Bayesian_Optimisation.ipynb`](05_Bayesian_Optimisation.ipynb) | How few experiments find the compounds that meet a spec? | For a 453–473 K window, batch BO finds 71% of in-spec compounds after 12% of the experiments: 5.4× random, better than every alternative in 20/20 seeds. |
 | 6. [`06_Representation_Study.ipynb`](06_Representation_Study.ipynb) | Do pretrained chemical-language-model embeddings beat conventional features? | Frozen MoLFormer matches the curated descriptors on familiar chemistry (MAE 9.12 vs 8.47 K) but is far worse on unseen families (+30.12 K) and unfamiliar NIST compounds (+52.28 K). Fine-tuning doesn't help (+1.67 K). The curated descriptors are best in every regime. |
+| 7. [`07_Assistant.ipynb`](07_Assistant.ipynb) | Can researchers ask the model directly, and trust the answer? | An MCP server returns measured values with their source, or else an estimate inside a validated domain. On held-out compounds it admits: MAE 6.3 K, 90% coverage 0.95. On 27 independent NIST values: 26 covered. With gpt-4.1-mini as the client, the mean pass rate over 40 questions is 0.98. |
 
 **What the project shows:**
 - **Check the labels before comparing models.** The biggest improvement came from finding that a fifth of the labels were computed estimates, not from better features or models.
@@ -30,6 +32,7 @@ On the 1,236 compounds with measured boiling points, the best model reaches **8.
 - **Acquisition functions must match the goal.** "Probability of meeting a spec" finds 1.8× as many in-spec compounds as qLogEI aimed at a target value (106.2 vs 57.6).
 - **A pretrained model has to earn its place on the target chemistry.** MoLFormer matched the descriptors on familiar molecules but failed under shift, and the fixed tests with a 1.0 K minimum difference kept small familiar-chemistry gaps from being read as wins.
 - **Real experiments need feasibility built in.** Uncertainty alone chose compounds that decompose before boiling; weighting by a learned chance of success raised the hit rate from 0.5% to 35%.
+- **A model shared as a tool needs a domain gate tested on outside data.** The first gate looked sound on the training folds, but NIST compounds showed it admitted polyols the model underestimates by 25.5–29.5 K. The deployed gate declines them.
 
 ## 1. Baseline models
 
@@ -145,13 +148,83 @@ On the 1,236 compounds with measured boiling points, the best model reaches **8.
 
 Details are in the notebook's Limitations section. The scripts and their timings are under [Setup & usage](#setup--usage); the MoLFormer parts need `requirements-lm.txt`.
 
+## 7. Ask the model: a boiling-point assistant
+
+![Interval coverage by number of OH groups and C–C multiple bonds](results/images/assistant_gate_multiplicity.png)
+
+**What it is.** An MCP (Model Context Protocol) server with three read-only tools. An AI assistant such as Claude
+Desktop calls them when a researcher asks a question:
+- `get_boiling_point` returns the measured value and its source. Otherwise, inside the validated domain, it returns
+  the model's estimate with a 90% interval. Outside the domain it gives no estimate, only the reasons and the nearest
+  measured compounds.
+- `find_compounds_in_range` lists measured compounds in a boiling range. If asked, it then adds unmeasured candidates,
+  ranked by the probability that they boil in the range.
+- `resolve_compound` turns a name, SMILES, InChI or InChIKey into one structure. For an ambiguous name ("butanol") it
+  returns the candidates, so the assistant asks which one is meant.
+
+Measured values are the 1,236 audited literature labels and every NIST value the project found, all keyed by
+structure. Labels the audit excluded are returned as flagged, never as measured. The model card is
+[`ASSISTANT.md`](ASSISTANT.md). A short guide to the pattern, for researchers who want to wrap their own model, is in
+[`docs/mcp_tool_guide.md`](docs/mcp_tool_guide.md).
+
+**Set-up.** Run `pip install -r requirements-assistant.txt`, then register the server with the client:
+- Claude Desktop (`claude_desktop_config.json`):
+  ```json
+  {"mcpServers": {"boiling-point": {"command": "/absolute/path/to/Predict-Organic-Chemical-Boiling-Point/venv/bin/boiling-point-mcp"}}}
+  ```
+- Claude Code: `claude mcp add boiling-point -- /absolute/path/to/Predict-Organic-Chemical-Boiling-Point/venv/bin/boiling-point-mcp`
+
+Add `--offline` after the command to use only cached PubChem and NIST answers.
+
+**Two tool results** (abbreviated; the assistant turns them into an answer):
+- "What is the boiling point of 1-hexanol?" → `measured`: 430.1 K (156.9 °C), from the literature compilation.
+- "Estimate the boiling point of CCCCCCC(CC)CCCO" (4-ethyldecan-1-ol, in no source) → `predicted`: 522.4 K
+  (249.2 °C), 90% interval 502.1–545.1 K, similarity to training 0.71. The nearest measured analogue is
+  2-butyl-1-octanol at 521.2 K.
+
+**Evaluation** ([`07_Assistant.ipynb`](07_Assistant.ipynb)). The deployed pipeline is rebuilt five times, each time
+without one fold of the representation study's familiar regime. While a fold is evaluated, its labels are hidden
+from the assistant's measured values, so its compounds must be estimated.
+
+| Check | Result |
+|---|---|
+| Lookups (measured, unverified, flagged, held out, unsupported) | 18,504 of 18,504 correct, summed over the five folds |
+| Held-out estimates the gate admits | MAE 6.33 ± 0.46 K; 90% coverage 0.950 ± 0.015 (mean ± SD over folds) |
+| P(in range), Brier skill over the base rate | 0.579 (20 K windows), 0.769 (40 K); calibration check passes |
+| In-domain external test: NIST values the assistant's lookup found, never used for any choice | 26 of 27 covered (0.963, Wilson 95% interval 0.82–0.99); MAE 5.91 K |
+| Range search, share of achievable hits in the top 10, 20 K windows | 0.895, against 0.908 for the point estimate, 0.667 for the molecular-weight rule and 0.062 for random picking |
+| End to end with a language model: gpt-4.1-mini as the client, 40 questions × 3 runs | mean pass rate 0.983 (95% CI 0.950–1.000); 0.017 of answers state a number no tool returned |
+
+**Findings.**
+- **The first domain gate was too generous.** It admitted any compound whose functional groups and similarity matched
+  the training set. On the 210 NIST compounds it admitted six, five of them polyols. Four of those were
+  underestimated by 25.5–29.5 K, giving an MAE of 19.8 K, over twice the familiar 7.82 K, so the "gate insufficient"
+  rule fixed beforehand fired. On held-out folds, coverage fell to 0.736 for compounds with two OH groups and 0.611
+  for compounds with three or more C–C multiple bonds. The deployed gate declines both; a higher similarity
+  threshold wouldn't have separated them.
+- **Inside the gate the intervals hold:** 0.950 coverage overall and 0.927–0.979 by family. The only independent test
+  agrees: on 27 NIST values the assistant's lookup found for admitted compounds, coverage is 0.963 and the MAE 5.91 K.
+- **P(in range) is calibrated but barely changes the ranking.** Ranking by it finds almost the same compounds as
+  ranking by the point estimate (0.895 vs 0.908 of achievable hits). Its value is the honest probability shown next
+  to each candidate.
+- **With a language model in the loop, the numbers stay the tools' numbers.** The only failures were 2 of the 120
+  answers, which converted a range limit to °C themselves. The evaluation also changed a tool. Outside-domain results
+  first listed the nearest analogues' boiling points, and in 5 of the 6 answers that got such a result, the model
+  declined but repeated them. Those results now name the analogues without values. The 6 answers were re-recorded,
+  and the superseded ones are kept in `results/assistant_eval/llm_runs_superseded.jsonl`.
+
+**What it can't do.** Rings, halogens, sulfur and carbonyl compounds get no estimate, which rules out most solvents.
+Polyols and polyenes are declined. Boiling points at other pressures, and of mixtures, are out of scope. Details are
+in [`ASSISTANT.md`](ASSISTANT.md).
+
 ## Data
 
 - **Literature boiling points:** [`data/compound_boiling_points_from_literature.xlsx`](data/compound_boiling_points_from_literature.xlsx), from a [J. Chem. Educ. article](https://pubs.acs.org/doi/10.1021/acs.jchemed.3c01040). 1,748 records, 1,588 after merging with PubChem on compound name. Part 4 shows 327 of them are estimates.
 - **PubChem properties:** the full 77 MB download isn't committed. [`data/pubchem_subset.csv`](data/pubchem_subset.csv) (1.1 MB) holds every row the project uses, and the loader falls back to it automatically, with identical results. `scripts/build_pubchem_subset.py` rebuilds it from the full file.
-- **NIST WebBook lookups:** `data/nist_boiling_points_*.csv` and `data/compound_boiling_points_from_nist.csv` hold the heuristic, uncertainty-only and feasibility-aware collection rounds; the noise-floor file below holds the later lookups. Cite the values as: P.J. Linstrom and W.G. Mallard, Eds., *NIST Chemistry WebBook, NIST Standard Reference Database Number 69*, National Institute of Standards and Technology, Gaithersburg MD, 20899, https://doi.org/10.18434/T4D303 (retrieved September–December 2026). The scraper respects NIST's 5-second crawl delay, and the project is not affiliated with NIST.
+- **NIST WebBook lookups:** `data/nist_boiling_points_*.csv` and `data/compound_boiling_points_from_nist.csv` hold the heuristic, uncertainty-only and feasibility-aware collection rounds; the noise-floor and assistant files below hold the later lookups. Cite the values as: P.J. Linstrom and W.G. Mallard, Eds., *NIST Chemistry WebBook, NIST Standard Reference Database Number 69*, National Institute of Standards and Technology, Gaithersburg MD, 20899, https://doi.org/10.18434/T4D303 (retrieved September–December 2026). The scraper respects NIST's 5-second crawl delay, and the project is not affiliated with NIST.
 - **Label-audit evidence:** [`data/label_literature_check.csv`](data/label_literature_check.csv) (published boiling points found by hand for the flagged labels, with sources and retrieval dates), [`data/pubchem_boiling_points.csv`](data/pubchem_boiling_points.csv) (PubChem's boiling-point annotations for all 1,588 compounds, parsed into temperature and pressure) and [`data/nist_structures.csv`](data/nist_structures.csv) (the structure NIST records for every NIST ID used, to check the name joins).
 - **Noise-floor lookups:** [`data/nist_noise_floor_lookups.csv`](data/nist_noise_floor_lookups.csv) holds every NIST measurement for a random, family-stratified sample of 100 measured compounds, searched by InChI. Columns are described in [`data/COLUMNS.md`](data/COLUMNS.md).
+- **Assistant data:** [`data/nist_assistant_lookups.csv`](data/nist_assistant_lookups.csv) (NIST lookups by InChI for the candidate pool and the doubtful literature labels), [`data/assistant/measured_index.csv`](data/assistant/measured_index.csv) (every value the assistant can return, keyed by structure) and [`data/assistant/candidate_pool.csv`](data/assistant/candidate_pool.csv) (unmeasured structures it may suggest). [`data/assistant_eval/questions.yaml`](data/assistant_eval/questions.yaml) holds the end-to-end questions.
 - **Licence:** the MIT licence covers the code. Third-party data (the J. Chem. Educ. compilation, PubChem and the NIST WebBook) keep their providers' terms wherever they appear in the repository. NIST values are © U.S. Secretary of Commerce on behalf of the United States of America, all rights reserved; copyright for NIST Standard Reference Data is governed by the Standard Reference Data Act.
 
 ## Setup & usage
@@ -161,9 +234,10 @@ git clone https://github.com/JShi12/Predict-Organic-Chemical-Boiling-Point.git
 cd Predict-Organic-Chemical-Boiling-Point
 python3.11 -m venv venv && source venv/bin/activate    # Python 3.11+ (BoTorch needs >= 3.10)
 pip install -r requirements.txt                        # pinned versions + this package (editable)
-pytest tests/                                          # 190 tests
+pytest tests/                                          # 335 tests (4 need requirements-assistant.txt and skip without it)
 pip install -r requirements-lm.txt                     # optional: chemical-language-model study
-jupyter notebook                                       # open any of the six notebooks
+pip install -r requirements-assistant.txt              # optional: the boiling-point assistant (part 7)
+jupyter notebook                                       # open any of the seven notebooks
 ```
 
 The notebooks load precomputed results. To regenerate them:
@@ -193,11 +267,20 @@ The notebooks load precomputed results. To regenerate them:
 | `scripts/run_head_control.py` | exploratory: the fine-tuning head on frozen embeddings (layer 1, pooled output), to separate encoder, head and layer in C5 (`results/representation_study/finetune/head_control/`) | ~1 min |
 | `scripts/write_study_config.py` | the study's settings, read from the code (`results/representation_study/config.json`) | seconds |
 | `scripts/run_finetune_readout.py --phase familiar\|transfer --shard i`, then `--collect` | exploratory: fine-tuning MoLFormer truncated after block 1, head on layer 1 (`results/representation_study/finetune_readout/`); `--check-default` confirms the Step 4 path is unchanged | ~25 min (familiar, 4 shards), ~5 min (transfer) |
+| `scripts/ensemble_cvplus.py` | part 7: 90% intervals and P(in range) for the ensemble, per family, on the 15 grouped folds (`results/assistant_eval/ensemble_cvplus*`) | ~1 min |
+| `scripts/build_assistant_model.py` | part 7: the deployed model, its fold models and out-of-fold residuals (`models/assistant/`) | ~15 s |
+| `scripts/build_candidate_pool.py` | part 7: unmeasured in-domain structures for range suggestions (`data/assistant/candidate_pool.csv`) | ~25 s |
+| `scripts/lookup_nist_assistant.py [--redo-not-found]` | part 7: NIST lookups by InChI for the pool and the doubtful labels (`data/nist_assistant_lookups.csv`; network, resumable) | ~90 min |
+| `scripts/build_measured_index.py` | part 7: every value the assistant can return (`data/assistant/measured_index.csv`) | seconds |
+| `scripts/record_pubchem_fixtures.py` | part 7: recorded PubChem responses for the resolver tests (`tests/fixtures/assistant/pubchem/`; network) | seconds |
+| `scripts/evaluate_assistant.py` | part 7: tool-level evaluation, no language model (`results/assistant_eval/evaluate_*`) | ~1 min |
+| `scripts/evaluate_assistant_llm.py --mode record\|replay` | part 7: end-to-end evaluation with a language model (`results/assistant_eval/llm_*`); `record` needs an OpenAI API key, `replay` runs offline from the recordings; `--check-questions` runs each question's reference tool call | seconds (replay, check) |
 
 ## Project structure
 
 ```
-├── 01_…06_*.ipynb             # the six notebooks, numbered in the order the project was worked through
+├── 01_…07_*.ipynb             # the seven notebooks, numbered in the order the project was worked through
+├── ASSISTANT.md                # model card for the boiling-point assistant (part 7)
 ├── src/boiling_point/          # reusable code
 │   ├── data.py, features.py, preprocessing.py, models.py, ensemble.py, evaluation.py   # part 1
 │   ├── active_learning.py, nist_scraper.py                                             # part 2
@@ -205,11 +288,15 @@ The notebooks load precomputed results. To regenerate them:
 │   ├── audit.py, annotations.py                                                         # part 4
 │   ├── bayes_opt.py                                                                     # part 5
 │   ├── splits.py, representations.py, study.py, study_stats.py, finetune.py, conformal.py, error_analysis.py, stacking.py  # representation study
+│   ├── assistant/              # part 7: domain gate, predictor, measured index, name resolution, range search,
+│   │                           #   tools and MCP server, evaluation and answer scoring
 │   └── viz.py                                                                           # shared plots
 ├── scripts/                    # long-running experiments (table above)
 ├── tests/                      # unit tests, run in CI
 ├── pyproject.toml              # package metadata (pip install -e .) and pytest config
-├── data/                       # literature labels, NIST rounds, PubChem subset, label audit
+├── data/                       # literature labels, NIST rounds, PubChem subset, label audit, assistant data
+├── models/assistant/           # the assistant's fitted model, fold models and out-of-fold residuals
+├── docs/mcp_tool_guide.md      # short guide: wrapping a research model as an MCP tool
 └── results/                    # precomputed results (CSV) and figures (images/);
                                 #   representation_study/ holds the study's fixed splits;
                                 #   before_label_corrections/ keeps the results from before the 14 reduced-pressure labels were dropped

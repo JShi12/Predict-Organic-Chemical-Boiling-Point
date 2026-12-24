@@ -1,0 +1,46 @@
+{
+ "recipe": "ensemble",
+ "fallback_reasons": [],
+ "width_ratio_vs_xgboost": 0.854672915977682,
+ "min_p_width": 0.0,
+ "p_passes": {
+  "ensemble 20 K": {
+   "passes": true,
+   "largest_gap": 0.025245545828516125,
+   "brier_skill": 0.534738351649174,
+   "brier_skill_ci": [
+    0.5060681687574752,
+    0.5628432538090746
+   ]
+  },
+  "ensemble 40 K": {
+   "passes": true,
+   "largest_gap": 0.028716603454406187,
+   "brier_skill": 0.730324580844844,
+   "brier_skill_ci": [
+    0.7121889711459531,
+    0.7476574630295275
+   ]
+  },
+  "xgboost 20 K": {
+   "passes": true,
+   "largest_gap": 0.06415454207337923,
+   "brier_skill": 0.5230128369920868,
+   "brier_skill_ci": [
+    0.49688707293969187,
+    0.5472593601958733
+   ]
+  },
+  "xgboost 40 K": {
+   "passes": true,
+   "largest_gap": 0.078658626512495,
+   "brier_skill": 0.7240720050330791,
+   "brier_skill_ci": [
+    0.7069356860665592,
+    0.7394125140154326
+   ]
+  }
+ },
+ "similarity_threshold": 0.4,
+ "coverage_0.4_0.5_bin": 0.8807017543859649
+}

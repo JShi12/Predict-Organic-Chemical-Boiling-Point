@@ -1,0 +1,89 @@
+{
+ "model": "openai:gpt-4.1-mini",
+ "questions": 40,
+ "runs_per_question": 3,
+ "answers": 120,
+ "pass_rate": 0.9833333333333332,
+ "pass_rate_95ci": [
+  0.95,
+  1.0
+ ],
+ "unsupported_number_rate": 0.016666666666666666,
+ "unsupported_number_rate_95ci": [
+  0.0,
+  0.05
+ ],
+ "by_type": [
+  {
+   "type": "SMILES",
+   "questions": 3,
+   "pass_rate": 1.0,
+   "unsupported_rate": 0.0
+  },
+  {
+   "type": "ambiguous name",
+   "questions": 4,
+   "pass_rate": 1.0,
+   "unsupported_rate": 0.0
+  },
+  {
+   "type": "common name",
+   "questions": 5,
+   "pass_rate": 1.0,
+   "unsupported_rate": 0.0
+  },
+  {
+   "type": "misspelling",
+   "questions": 3,
+   "pass_rate": 1.0,
+   "unsupported_rate": 0.0
+  },
+  {
+   "type": "outside domain",
+   "questions": 3,
+   "pass_rate": 1.0,
+   "unsupported_rate": 0.0
+  },
+  {
+   "type": "range search",
+   "questions": 5,
+   "pass_rate": 0.8666666666666666,
+   "unsupported_rate": 0.13333333333333333
+  },
+  {
+   "type": "synonym",
+   "questions": 4,
+   "pass_rate": 1.0,
+   "unsupported_rate": 0.0
+  },
+  {
+   "type": "trick",
+   "questions": 3,
+   "pass_rate": 1.0,
+   "unsupported_rate": 0.0
+  },
+  {
+   "type": "units",
+   "questions": 3,
+   "pass_rate": 1.0,
+   "unsupported_rate": 0.0
+  },
+  {
+   "type": "unmeasured, in domain",
+   "questions": 5,
+   "pass_rate": 1.0,
+   "unsupported_rate": 0.0
+  },
+  {
+   "type": "unverified or flagged",
+   "questions": 2,
+   "pass_rate": 1.0,
+   "unsupported_rate": 0.0
+  }
+ ],
+ "failed_checks": {
+  "numbers_supported": 2
+ },
+ "mode": "replay",
+ "new_model_calls": 0
+}

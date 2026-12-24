@@ -1,0 +1,1 @@
+{"url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/caffeine/property/SMILES,InChIKey,Title/JSON", "status": 200, "json": {"PropertyTable": {"Properties": [{"CID": 2519, "SMILES": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C", "InChIKey": "RYYVLZVUVIJVGH-UHFFFAOYSA-N", "Title": "Caffeine"}]}}}
