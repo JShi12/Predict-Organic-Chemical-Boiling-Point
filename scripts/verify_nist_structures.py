@@ -11,7 +11,9 @@ name is 1,1-butanediol. So this script fetches NIST's own InChI for:
 - the label audit's NIST lookups that found a boiling point
   (data/nist_audit_lookups.csv). That file recorded no ID, so the name
   search is repeated to recover it, and the boiling points are fetched
-  again to confirm the search still finds the same compound.
+  again to confirm the search still finds the same compound;
+- the uncertainty-only round's 4 hits (perfluorinated compounds outside the
+  test set), which the assistant serves as measured values.
 
 A few NIST pages give no InChI. For those, the structure comes from PubChem
 by the compound's CAS Registry Number (NIST's ID is "C" plus the CAS digits),
@@ -46,6 +48,7 @@ NIST_HEURISTIC_LOOKUPS_CSV = "data/nist_boiling_points_targeted.csv"
 NIST_HEURISTIC_CSV = "data/compound_boiling_points_from_nist.csv"
 NIST_FEASIBILITY_CSV = "data/nist_boiling_points_feasibility_aware.csv"
 NIST_AUDIT_LOOKUPS_CSV = "data/nist_audit_lookups.csv"
+NIST_UNCERTAINTY_CSV = "data/nist_boiling_points_uncertainty_only.csv"
 DELAY = nist_scraper.CRAWL_DELAY_SECONDS
 
 
@@ -65,6 +68,12 @@ def study_rows() -> pd.DataFrame:
 def audit_rows() -> pd.DataFrame:
     lookups = pd.read_csv(NIST_AUDIT_LOOKUPS_CSV)
     return lookups[lookups["nist_status"] == "found"][["cmpdname"]].assign(use="label audit", nist_id="")
+
+
+def uncertainty_rows() -> pd.DataFrame:
+    """The uncertainty-only round's hits (outside the NIST test set; served by the assistant)."""
+    lookups = pd.read_csv(NIST_UNCERTAINTY_CSV)
+    return lookups[lookups["status"] == "found"][["cmpdname", "nist_id"]].assign(use="uncertainty-only round")
 
 
 def structure(nist_id: str):
@@ -108,7 +117,7 @@ def fill_from_pubchem() -> None:
 
 
 def main():
-    todo = pd.concat([study_rows(), audit_rows()], ignore_index=True)
+    todo = pd.concat([study_rows(), audit_rows(), uncertainty_rows()], ignore_index=True)
     done = set()
     if os.path.exists(OUT_CSV):
         previous = pd.read_csv(OUT_CSV, dtype=str).fillna("")

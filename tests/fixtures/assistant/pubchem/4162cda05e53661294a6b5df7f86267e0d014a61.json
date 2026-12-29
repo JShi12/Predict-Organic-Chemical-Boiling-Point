@@ -1,0 +1,1 @@
+{"url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/isooctanol/property/SMILES,InChIKey,Title/JSON", "status": 200, "json": {"PropertyTable": {"Properties": [{"CID": 15450, "SMILES": "CC(C)CCCCCO", "InChIKey": "BWDBEAQIHAEVLV-UHFFFAOYSA-N", "Title": "Isooctan-1-ol"}]}}}

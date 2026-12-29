@@ -1,0 +1,1 @@
+{"url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/sodium%20chloride/property/SMILES,InChIKey,Title/JSON", "status": 200, "json": {"PropertyTable": {"Properties": [{"CID": 5234, "SMILES": "[Na+].[Cl-]", "InChIKey": "FAPWRFPIFSIZLT-UHFFFAOYSA-M", "Title": "Sodium Chloride"}]}}}

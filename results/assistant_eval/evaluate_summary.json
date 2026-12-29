@@ -1,0 +1,420 @@
+{
+ "model": {
+  "recipe": "ensemble",
+  "similarity_threshold": 0.4,
+  "min_p_width": 0.0,
+  "data_sha256": {
+   "splits.csv": "85ab2862ec3506e3428bcccda258f3178cfcef5c87b0bbc5ee02077db8114d24",
+   "label_audit.csv": "4067f9fd14098f6209a5aa17a95501e11f1016fce346c1a366335e30942346a6"
+  }
+ },
+ "lookups": {
+  "checked": 18504,
+  "correct": 18504,
+  "by_expected": {
+   "flagged": {
+    "n": 1742,
+    "correct": 1742
+   },
+   "held out: no value": {
+    "n": 1236,
+    "correct": 1236
+   },
+   "literature value, unverified": {
+    "n": 24,
+    "correct": 24
+   },
+   "measured (NIST)": {
+    "n": 1421,
+    "correct": 1421
+   },
+   "measured (literature)": {
+    "n": 4728,
+    "correct": 4728
+   },
+   "no value": {
+    "n": 9298,
+    "correct": 9298
+   },
+   "not supported": {
+    "n": 55,
+    "correct": 55
+   }
+  }
+ },
+ "reproduces_step_2a_max_abs_diff_k": 5.684341886080802e-14,
+ "heldout": {
+  "admitted, original gate": {
+   "mae": "7.124 \u00b1 0.855",
+   "coverage": "0.934 \u00b1 0.020",
+   "median_width": "28.594 \u00b1 1.807",
+   "n": 1194
+  },
+  "admitted, tightened gate": {
+   "mae": "6.325 \u00b1 0.464",
+   "coverage": "0.950 \u00b1 0.015",
+   "median_width": "28.335 \u00b1 1.863",
+   "n": 1118
+  },
+  "all held-out": {
+   "mae": "7.823 \u00b1 1.581",
+   "coverage": "0.926 \u00b1 0.026",
+   "median_width": "28.779 \u00b1 1.848",
+   "n": 1236
+  }
+ },
+ "familiar_mae_k": 7.823289327895672,
+ "p_calibration": {
+  "all held-out, 20 K": {
+   "passes": true,
+   "largest_gap": 0.04677373850039035,
+   "brier_skill": 0.5368383804237387,
+   "brier_skill_ci": [
+    0.5069026639633909,
+    0.566073829298606
+   ],
+   "brier": 0.012696013443839934,
+   "base_rate": 0.02820727724632236,
+   "cases": 34601
+  },
+  "all held-out, 40 K": {
+   "passes": true,
+   "largest_gap": 0.03607872255955302,
+   "brier_skill": 0.7325299936870557,
+   "brier_skill_ci": [
+    0.7145213268918573,
+    0.7498799086381189
+   ],
+   "brier": 0.014532429047017978,
+   "base_rate": 0.05765729314181671,
+   "cases": 34601
+  },
+  "admitted, original gate, 20 K": {
+   "passes": true,
+   "largest_gap": 0.04690743573494793,
+   "brier_skill": 0.5501595481324815,
+   "brier_skill_ci": [
+    0.5211212917148241,
+    0.57774352291672
+   ],
+   "brier": 0.01240889781545006,
+   "base_rate": 0.028391167192429023,
+   "cases": 33285
+  },
+  "admitted, original gate, 40 K": {
+   "passes": true,
+   "largest_gap": 0.04367908983716107,
+   "brier_skill": 0.745057350629243,
+   "brier_skill_ci": [
+    0.7288528938815154,
+    0.7618873480134204
+   ],
+   "brier": 0.013878048689910692,
+   "base_rate": 0.05777377196935556,
+   "cases": 33285
+  },
+  "admitted, tightened gate, 20 K": {
+   "passes": true,
+   "largest_gap": 0.06070702804204198,
+   "brier_skill": 0.5791205760436251,
+   "brier_skill_ci": [
+    0.5492160354768364,
+    0.6070902273153056
+   ],
+   "brier": 0.011602118030783315,
+   "base_rate": 0.02837130096713042,
+   "cases": 31123
+  },
+  "admitted, tightened gate, 40 K": {
+   "passes": true,
+   "largest_gap": 0.05786644519103101,
+   "brier_skill": 0.769125143994313,
+   "brier_skill_ci": [
+    0.7543027117916176,
+    0.7835814647420327
+   ],
+   "brier": 0.01256728431150011,
+   "base_rate": 0.05777078045175594,
+   "cases": 31123
+  }
+ },
+ "nist_gate": {
+  "compounds": 210,
+  "in_training": 0,
+  "original gate": {
+   "admitted": 6,
+   "declined": 204,
+   "admitted_figures": {
+    "set": "NIST, admitted by the original gate",
+    "n": 6,
+    "covered": 5,
+    "coverage": 0.8333333333333334,
+    "wilson_95": [
+     0.43649717781352987,
+     0.9699466302516935
+    ],
+    "mae": 19.785085887511325,
+    "median_width": 51.82164303998712,
+    "triggers": [
+     "MAE 19.8 K > 2 x familiar MAE (7.82 K)"
+    ]
+   },
+   "declined_figures": {
+    "set": "NIST, declined by the original gate",
+    "n": 204,
+    "covered": 42,
+    "coverage": 0.20588235294117646,
+    "wilson_95": [
+     0.15607924769279807,
+     0.26655759925348604
+    ],
+    "mae": 70.17786906429586,
+    "median_width": 39.74984405373729,
+    "triggers": [
+     "Wilson upper bound for coverage 0.27 < 0.8",
+     "MAE 70.2 K > 2 x familiar MAE (7.82 K)"
+    ]
+   },
+   "gate_insufficient": true
+  },
+  "tightened gate (deployed)": {
+   "admitted": 1,
+   "declined": 209,
+   "admitted_figures": {
+    "set": "NIST, admitted by the tightened gate (deployed)",
+    "n": 1,
+    "covered": 1,
+    "coverage": 1.0,
+    "wilson_95": [
+     0.20654931437723745,
+     1.0
+    ],
+    "mae": 4.96409163538209,
+    "median_width": 58.263657385079114,
+    "triggers": []
+   },
+   "declined_figures": {
+    "set": "NIST, declined by the tightened gate (deployed)",
+    "n": 209,
+    "covered": 46,
+    "coverage": 0.22009569377990432,
+    "wilson_95": [
+     0.16925833526478837,
+     0.2810367310805081
+    ],
+    "mae": 69.04321393687101,
+    "median_width": 39.99509514174679,
+    "triggers": [
+     "Wilson upper bound for coverage 0.28 < 0.8",
+     "MAE 69.0 K > 2 x familiar MAE (7.82 K)"
+    ]
+   },
+   "gate_insufficient": false,
+   "descriptive_only": true
+  }
+ },
+ "external_test": {
+  "searched": 548,
+  "found": 28,
+  "implausible": 0,
+  "in_training": 0,
+  "original gate": {
+   "admitted": 28,
+   "descriptive_only": false,
+   "figures": {
+    "set": "batch NIST values, original gate",
+    "n": 28,
+    "covered": 27,
+    "coverage": 0.9642857142857143,
+    "wilson_95": [
+     0.8228780225664668,
+     0.9936674801509623
+    ],
+    "mae": 6.299530708935137,
+    "median_width": 52.605436477478605,
+    "triggers": []
+   }
+  },
+  "tightened gate (deployed)": {
+   "admitted": 27,
+   "descriptive_only": false,
+   "figures": {
+    "set": "batch NIST values, tightened gate (deployed)",
+    "n": 27,
+    "covered": 26,
+    "coverage": 0.9629629629629629,
+    "wilson_95": [
+     0.8171653406642414,
+     0.9934318540192149
+    ],
+    "mae": 5.9093298405420125,
+    "median_width": 53.305429259118625,
+    "triggers": []
+   }
+  },
+  "p_calibration": null
+ },
+ "range_search": [
+  {
+   "width": 20.0,
+   "k": 5,
+   "method": "P(in range), the tool",
+   "windows": 98,
+   "share_mean": 0.8463227513227514,
+   "share_sd": 0.03414113155754452,
+   "recall_mean": 0.6132623519998965,
+   "recall_sd": 0.03797752884313107
+  },
+  {
+   "width": 20.0,
+   "k": 5,
+   "method": "molecular-weight rule",
+   "windows": 98,
+   "share_mean": 0.48620376699324075,
+   "share_sd": 0.08370059752313391,
+   "recall_mean": 0.3665022566653275,
+   "recall_sd": 0.08651730442352563
+  },
+  {
+   "width": 20.0,
+   "k": 5,
+   "method": "point estimate",
+   "windows": 98,
+   "share_mean": 0.8612135135819345,
+   "share_sd": 0.027778389264920978,
+   "recall_mean": 0.6445560426476109,
+   "recall_sd": 0.02579632862296161
+  },
+  {
+   "width": 20.0,
+   "k": 5,
+   "method": "random",
+   "windows": 98,
+   "share_mean": 0.04787063108198335,
+   "share_sd": 0.003916229882639113,
+   "recall_mean": 0.0223766974884999,
+   "recall_sd": 0.0006632334243694742
+  },
+  {
+   "width": 20.0,
+   "k": 10,
+   "method": "P(in range), the tool",
+   "windows": 98,
+   "share_mean": 0.8945037678371012,
+   "share_sd": 0.012322049716359097,
+   "recall_mean": 0.769029787678345,
+   "recall_sd": 0.035345316768245386
+  },
+  {
+   "width": 20.0,
+   "k": 10,
+   "method": "molecular-weight rule",
+   "windows": 98,
+   "share_mean": 0.6672434242171084,
+   "share_sd": 0.05607684241573769,
+   "recall_mean": 0.6093920166763132,
+   "recall_sd": 0.058215265117053196
+  },
+  {
+   "width": 20.0,
+   "k": 10,
+   "method": "point estimate",
+   "windows": 98,
+   "share_mean": 0.9083534805026033,
+   "share_sd": 0.03680099518200365,
+   "recall_mean": 0.7900121244378042,
+   "recall_sd": 0.02515849682398749
+  },
+  {
+   "width": 20.0,
+   "k": 10,
+   "method": "random",
+   "windows": 98,
+   "share_mean": 0.06196788630107795,
+   "share_sd": 0.003170614329637955,
+   "recall_mean": 0.0447533949769998,
+   "recall_sd": 0.0013264668487389484
+  },
+  {
+   "width": 40.0,
+   "k": 5,
+   "method": "P(in range), the tool",
+   "windows": 111,
+   "share_mean": 0.9391071428571427,
+   "share_sd": 0.02538794952786709,
+   "recall_mean": 0.5886991781790575,
+   "recall_sd": 0.03951507728234664
+  },
+  {
+   "width": 40.0,
+   "k": 5,
+   "method": "molecular-weight rule",
+   "windows": 111,
+   "share_mean": 0.6546626984126984,
+   "share_sd": 0.0399806510663293,
+   "recall_mean": 0.40109030018295666,
+   "recall_sd": 0.04741014859202853
+  },
+  {
+   "width": 40.0,
+   "k": 5,
+   "method": "point estimate",
+   "windows": 111,
+   "share_mean": 0.9366468253968254,
+   "share_sd": 0.024152579820651523,
+   "recall_mean": 0.5958311383511139,
+   "recall_sd": 0.025229609259717307
+  },
+  {
+   "width": 40.0,
+   "k": 5,
+   "method": "random",
+   "windows": 111,
+   "share_mean": 0.07830649066475351,
+   "share_sd": 0.004377962457849332,
+   "recall_mean": 0.0223766974884999,
+   "recall_sd": 0.0006632334243694742
+  },
+  {
+   "width": 40.0,
+   "k": 10,
+   "method": "P(in range), the tool",
+   "windows": 111,
+   "share_mean": 0.9597652116402117,
+   "share_sd": 0.02116823055650477,
+   "recall_mean": 0.7312432616179729,
+   "recall_sd": 0.02983761874921417
+  },
+  {
+   "width": 40.0,
+   "k": 10,
+   "method": "molecular-weight rule",
+   "windows": 111,
+   "share_mean": 0.7969614512471654,
+   "share_sd": 0.028130139417300574,
+   "recall_mean": 0.6414545156404271,
+   "recall_sd": 0.021771887296289223
+  },
+  {
+   "width": 40.0,
+   "k": 10,
+   "method": "point estimate",
+   "windows": 111,
+   "share_mean": 0.9626242441421013,
+   "share_sd": 0.0023851008768768357,
+   "recall_mean": 0.7385015772467419,
+   "recall_sd": 0.01527301359882933
+  },
+  {
+   "width": 40.0,
+   "k": 10,
+   "method": "random",
+   "windows": 111,
+   "share_mean": 0.09007915747062303,
+   "share_sd": 0.004544924146834237,
+   "recall_mean": 0.0447533949769998,
+   "recall_sd": 0.0013264668487389484
+  }
+ ],
+ "runtime_s": 46
+}

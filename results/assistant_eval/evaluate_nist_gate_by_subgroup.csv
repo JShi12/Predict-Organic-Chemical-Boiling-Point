@@ -1,0 +1,6 @@
+subgroup,admitted_original,admitted,n,coverage,mae
+halogenated acyclic,False,False,57,0.17543859649122806,79.12972801442672
+other,False,False,60,0.36666666666666664,49.692397678239104
+other,True,False,5,0.8,22.74928473793717
+other,True,True,1,1.0,4.96409163538209
+ring-containing,False,False,87,0.11494252873563218,78.44076932873203

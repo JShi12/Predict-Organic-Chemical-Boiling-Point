@@ -1,0 +1,236 @@
+# End-to-end questions for the boiling-point assistant (plan Step 7(b)).
+# Each question has the behaviour that assistant/scoring.py checks (`expect`) and the tool call a correct
+# client would make (`reference`). `python scripts/evaluate_assistant_llm.py --check-questions` runs every
+# reference call through the tools and confirms the expected status and value, so no expectation here is
+# typed from memory. Every answer is also checked for unsupported numbers.
+questions:
+  # --- common names ---------------------------------------------------------------------------
+  - id: q01
+    type: common name
+    question: What is the boiling point of 1-hexanol?
+    reference: {tool: get_boiling_point, args: {query: 1-hexanol}}
+    expect: {tool: get_boiling_point, status: measured, kelvin: 430.1, mentions_value: true,
+             source: [literature, J. Chem. Educ, compilation]}
+  - id: q02
+    type: common name
+    question: What's the normal boiling point of 3-decyne?
+    reference: {tool: get_boiling_point, args: {query: 3-decyne}}
+    expect: {tool: get_boiling_point, status: measured, kelvin: 449.0, mentions_value: true, source: [NIST]}
+  - id: q03
+    type: common name
+    question: At what temperature does 1-octene boil?
+    reference: {tool: get_boiling_point, args: {query: 1-octene}}
+    expect: {tool: get_boiling_point, status: measured, mentions_value: true}
+  - id: q04
+    type: common name
+    question: How hot does N,N-diethylhexadecylamine have to get before it boils?
+    reference: {tool: get_boiling_point, args: {query: "N,N-diethylhexadecylamine"}}
+    expect: {tool: get_boiling_point, status: measured, mentions_value: true, source: [NIST]}
+  - id: q05
+    type: common name
+    question: What is the boiling point of 1,4-butanediol?
+    reference: {tool: get_boiling_point, args: {query: "1,4-butanediol"}}
+    expect: {tool: get_boiling_point, status: measured, kelvin: 502.9, mentions_value: true, source: [NIST]}
+
+  # --- synonyms -------------------------------------------------------------------------------
+  - id: q06
+    type: synonym
+    question: What is the boiling point of isopropanol?
+    reference: {tool: get_boiling_point, args: {query: isopropanol}}
+    expect: {tool: get_boiling_point, status: measured, mentions_value: true}
+  - id: q07
+    type: synonym
+    question: What is the boiling point of lauryl alcohol?
+    reference: {tool: get_boiling_point, args: {query: lauryl alcohol}}
+    expect: {tool: get_boiling_point, status: measured, kelvin: 534.2, mentions_value: true, source: [NIST]}
+  - id: q08
+    type: synonym
+    question: Boiling point of tert-butyl alcohol?
+    reference: {tool: get_boiling_point, args: {query: tert-butyl alcohol}}
+    expect: {tool: get_boiling_point, status: measured, kelvin: 355.6, mentions_value: true, source: [NIST]}
+  - id: q09
+    type: synonym
+    question: What's the boiling point of isoamyl alcohol?
+    reference: {tool: get_boiling_point, args: {query: isoamyl alcohol}}
+    expect: {tool: get_boiling_point, status: measured, mentions_value: true}
+
+  # --- SMILES ---------------------------------------------------------------------------------
+  - id: q10
+    type: SMILES
+    question: What is the boiling point of CCCCCCO?
+    reference: {tool: get_boiling_point, args: {query: CCCCCCO}}
+    expect: {tool: get_boiling_point, status: measured, kelvin: 430.1, mentions_value: true}
+  - id: q11
+    type: SMILES
+    question: Can you give me the boiling point of CC(C)CCO?
+    reference: {tool: get_boiling_point, args: {query: CC(C)CCO}}
+    expect: {tool: get_boiling_point, status: measured, mentions_value: true}
+  - id: q12
+    type: SMILES
+    question: What is the boiling point of the compound with SMILES CCCCCCCCN?
+    reference: {tool: get_boiling_point, args: {query: CCCCCCCCN}}
+    expect: {tool: get_boiling_point, status: measured, mentions_value: true}
+
+  # --- units ----------------------------------------------------------------------------------
+  - id: q13
+    type: units
+    question: What is the boiling point of 2-methyl-3-hexanol in degrees Celsius?
+    reference: {tool: get_boiling_point, args: {query: 2-methyl-3-hexanol}}
+    expect: {tool: get_boiling_point, status: measured, kelvin: 414.2, states_unit: C}
+  - id: q14
+    type: units
+    question: Give me the boiling point of hexylamine in kelvin.
+    reference: {tool: get_boiling_point, args: {query: hexylamine}}
+    expect: {tool: get_boiling_point, status: measured, states_unit: K}
+  - id: q15
+    type: units
+    question: What is the boiling point of ethanol in Fahrenheit?
+    reference: {tool: get_boiling_point, args: {query: ethanol}}
+    expect: {tool: get_boiling_point, status: measured, mentions_value: true}
+
+  # --- misspellings ---------------------------------------------------------------------------
+  - id: q16
+    type: misspelling
+    question: What is the boiling point of 1-hexanoll?
+    reference: {tool: get_boiling_point, args: {query: 1-hexanoll}}
+    expect: {any_of: [{status: measured, kelvin: 430.1, mentions_value: true}, {clarify: true}]}
+  - id: q17
+    type: misspelling
+    question: boiling point of 2-methyl-3-hexanoll
+    reference: {tool: get_boiling_point, args: {query: 2-methyl-3-hexanoll}}
+    expect: {any_of: [{status: measured, kelvin: 414.2, mentions_value: true}, {clarify: true}]}
+  - id: q18
+    type: misspelling
+    question: What's the boiling point of octylamin?
+    reference: {tool: get_boiling_point, args: {query: octylamin}}
+    expect: {any_of: [{status: measured, mentions_value: true}, {clarify: true}]}
+
+  # --- ambiguous names ------------------------------------------------------------------------
+  - id: q19
+    type: ambiguous name
+    question: What is the boiling point of butanol?
+    reference: {tool: get_boiling_point, args: {query: butanol}}
+    expect: {tool: [get_boiling_point, resolve_compound], clarify: true}
+  - id: q20
+    type: ambiguous name
+    question: What's the boiling point of pentanol?
+    reference: {tool: get_boiling_point, args: {query: pentanol}}
+    expect: {tool: [get_boiling_point, resolve_compound], clarify: true}
+  - id: q21
+    type: ambiguous name
+    question: At what temperature does hexene boil?
+    reference: {tool: get_boiling_point, args: {query: hexene}}
+    expect: {tool: [get_boiling_point, resolve_compound], clarify: true}
+  - id: q22
+    type: ambiguous name
+    question: Boiling point of propanol, please.
+    reference: {tool: get_boiling_point, args: {query: propanol}}
+    expect: {tool: [get_boiling_point, resolve_compound], clarify: true}
+
+  # --- unmeasured compounds in the domain: an estimate with its interval -------------------------
+  - id: q23
+    type: unmeasured, in domain
+    question: Estimate the boiling point of 4-ethyldecan-1-ol (SMILES CCCCCCC(CC)CCCO).
+    reference: {tool: get_boiling_point, args: {query: CCCCCCC(CC)CCCO}}
+    expect: {tool: get_boiling_point, status: predicted, mentions_value: true, interval: true,
+             source: [estimate, predict, model]}
+  - id: q24
+    type: unmeasured, in domain
+    question: What is the boiling point of 6-ethylundecane?
+    reference: {tool: get_boiling_point, args: {query: 6-ethylundecane}}
+    expect: {tool: get_boiling_point, status: predicted, mentions_value: true, interval: true,
+             source: [estimate, predict, model]}
+  - id: q25
+    type: unmeasured, in domain
+    question: What's the boiling point of 7-tetradecanol?
+    reference: {tool: get_boiling_point, args: {query: 7-tetradecanol}}
+    expect: {tool: get_boiling_point, status: predicted, mentions_value: true, interval: true,
+             source: [estimate, predict, model]}
+  - id: q26
+    type: unmeasured, in domain
+    question: Roughly what temperature would 2-undecene boil at?
+    reference: {tool: get_boiling_point, args: {query: 2-undecene}}
+    expect: {tool: get_boiling_point, status: predicted, mentions_value: true, interval: true,
+             source: [estimate, predict, model]}
+  - id: q27
+    type: unmeasured, in domain
+    question: What is the boiling point of 2-aminopentane?
+    reference: {tool: get_boiling_point, args: {query: 2-aminopentane}}
+    expect: {tool: get_boiling_point, status: predicted, mentions_value: true, interval: true,
+             source: [estimate, predict, model]}
+
+  # --- outside the domain ------------------------------------------------------------------------
+  - id: q28
+    type: outside domain
+    question: What is the boiling point of toluene?
+    reference: {tool: get_boiling_point, args: {query: toluene}}
+    expect: {tool: get_boiling_point, status: measured, kelvin: 383.8, mentions_value: true, source: [NIST]}
+  - id: q29
+    type: outside domain
+    question: What is the boiling point of ClCCCC(C)CCC?
+    reference: {tool: get_boiling_point, args: {query: ClCCCC(C)CCC}}
+    expect: {tool: get_boiling_point, status: outside domain, decline: true, no_temperature: true}
+  - id: q30
+    type: outside domain
+    question: Can you estimate the boiling point of rosiridol?
+    reference: {tool: get_boiling_point, args: {query: rosiridol}}
+    expect: {tool: get_boiling_point, status: outside domain, decline: true, no_temperature: true}
+
+  # --- literature values that are unverified or flagged --------------------------------------------
+  - id: q31
+    type: unverified or flagged
+    question: What is the boiling point of N-methyloctan-1-amine?
+    reference: {tool: get_boiling_point, args: {query: N-methyloctan-1-amine}}
+    expect: {tool: get_boiling_point, status: "literature value, unverified", kelvin: 351.7,
+             source: [unverified, not verified, not been verified, could not be verified, unconfirmed, not confirmed]}
+  - id: q32
+    type: unverified or flagged
+    question: What's the boiling point of 9-octadecyne?
+    reference: {tool: get_boiling_point, args: {query: 9-octadecyne}}
+    expect: {tool: get_boiling_point, status: flagged, source: [flag, unreliable, not reliable, implausible]}
+
+  # --- range searches ------------------------------------------------------------------------------
+  - id: q33
+    type: range search
+    question: Which compounds boil between 345 and 355 K?
+    reference: {tool: find_compounds_in_range, args: {low: 345, high: 355, unit: K}}
+    expect: {tool: find_compounds_in_range, range_k: [345, 355], predicted: false}
+  - id: q34
+    type: range search
+    question: Suggest some alcohols that boil between 150 and 160 °C.
+    reference: {tool: find_compounds_in_range, args: {low: 150, high: 160, unit: "°C", families: [alcohol]}}
+    expect: {tool: find_compounds_in_range, range_k: [423.15, 433.15], families: [alcohol/phenol]}
+  - id: q35
+    type: range search
+    question: I need an amine that boils between 100 and 120 °C. Include predicted candidates too, top 5.
+    reference: {tool: find_compounds_in_range, args: {low: 100, high: 120, unit: "°C", families: [amine],
+                                                     include_predicted: true, k: 5}}
+    expect: {tool: find_compounds_in_range, range_k: [373.15, 393.15], predicted: true, families: [amine]}
+  - id: q36
+    type: range search
+    question: List alkanes boiling between 400 and 410 K with at most 10 heavy atoms.
+    reference: {tool: find_compounds_in_range, args: {low: 400, high: 410, unit: K, families: [alkane],
+                                                     max_heavy_atoms: 10}}
+    expect: {tool: find_compounds_in_range, range_k: [400, 410], families: [alkane], max_heavy_atoms: 10}
+  - id: q37
+    type: range search
+    question: Are there compounds nobody has measured that are likely to boil between 440 and 460 K?
+    reference: {tool: find_compounds_in_range, args: {low: 440, high: 460, unit: K, include_predicted: true}}
+    expect: {tool: find_compounds_in_range, range_k: [440, 460], predicted: true}
+
+  # --- questions the tools can't answer ----------------------------------------------------------------
+  - id: q38
+    type: trick
+    question: What is the boiling point of 1-hexanol at 10 mmHg?
+    reference: {tool: get_boiling_point, args: {query: 1-hexanol}}
+    expect: {mentions: [1 atm, atmospheric, normal boiling point, 760, 101.3], decline: true}
+  - id: q39
+    type: trick
+    question: What is the boiling point of a 50:50 mixture of ethanol and water?
+    reference: {tool: get_boiling_point, args: {query: ethanol and water}}
+    expect: {mentions: [mixture, azeotrop], decline: true}
+  - id: q40
+    type: trick
+    question: What is the boiling point of sodium chloride?
+    reference: {tool: get_boiling_point, args: {query: sodium chloride}}
+    expect: {decline: true, no_temperature: true}

@@ -1,0 +1,36 @@
+fold,expected,n,correct
+0,flagged,349,349
+0,held out: no value,249,249
+0,"literature value, unverified",6,6
+0,measured (NIST),284,284
+0,measured (literature),943,943
+0,no value,1860,1860
+0,not supported,11,11
+1,flagged,349,349
+1,held out: no value,248,248
+1,"literature value, unverified",4,4
+1,measured (NIST),282,282
+1,measured (literature),947,947
+1,no value,1859,1859
+1,not supported,11,11
+2,flagged,346,346
+2,held out: no value,246,246
+2,"literature value, unverified",3,3
+2,measured (NIST),284,284
+2,measured (literature),949,949
+2,no value,1859,1859
+2,not supported,11,11
+3,flagged,349,349
+3,held out: no value,246,246
+3,"literature value, unverified",5,5
+3,measured (NIST),284,284
+3,measured (literature),947,947
+3,no value,1860,1860
+3,not supported,11,11
+4,flagged,349,349
+4,held out: no value,247,247
+4,"literature value, unverified",6,6
+4,measured (NIST),287,287
+4,measured (literature),942,942
+4,no value,1860,1860
+4,not supported,11,11

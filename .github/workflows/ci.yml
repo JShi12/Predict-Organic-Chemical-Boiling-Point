@@ -24,4 +24,23 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run tests
+        # tests marked `assistant` skip here: they need requirements-assistant.txt (job below)
         run: pytest tests/ -v
+
+  assistant:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install "$(grep '^torch==' requirements.txt)" --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt -r requirements-assistant.txt
+
+      - name: Run the assistant's tests (MCP server smoke test, offline replay of the LLM evaluation)
+        run: pytest tests/ -m assistant -v

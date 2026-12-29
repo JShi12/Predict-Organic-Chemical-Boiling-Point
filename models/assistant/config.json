@@ -1,0 +1,161 @@
+{
+ "recipe": "ensemble",
+ "feature_set": "curated (log) + family",
+ "members": [
+  "ridge",
+  "xgboost",
+  "mlp"
+ ],
+ "params": {
+  "ridge": {
+   "regressor__model__alpha": 0.1
+  },
+  "xgboost": {
+   "model__n_estimators": 500,
+   "model__min_child_weight": 3,
+   "model__max_depth": 3,
+   "model__learning_rate": 0.1
+  },
+  "mlp": {
+   "regressor__model__solver": "adam",
+   "regressor__model__learning_rate_init": 0.001,
+   "regressor__model__learning_rate": "constant",
+   "regressor__model__hidden_layer_sizes": [
+    100,
+    50
+   ],
+   "regressor__model__alpha": 0.0001,
+   "regressor__model__activation": "relu"
+  }
+ },
+ "n_training": 1236,
+ "n_inner_folds": 3,
+ "n_iter": 25,
+ "random_state": 0,
+ "interval": "90% CV+ per family (Mondrian), residuals of the candidate's family",
+ "alpha": 0.1,
+ "similarity_threshold": 0.4,
+ "gate": {
+  "multiplicity_rules": true,
+  "max_oh_groups": 1,
+  "max_cc_multiple_bonds": 2,
+  "why": "tightened after the tool-level evaluation (scripts/evaluate_assistant.py): the NIST gate's MAE trigger fired, and the familiar folds' 90% intervals under-covered diols and compounds with three or more C-C multiple bonds"
+ },
+ "min_p_width": 0.0,
+ "feature_columns": [
+  "log_MolWt",
+  "log_HeavyAtomCount",
+  "log_MolMR",
+  "log_LabuteASA",
+  "log_WienerIndex",
+  "log_Kappa1",
+  "log_Kappa2",
+  "log_Kappa3",
+  "log_Chi0v",
+  "log_Chi1v",
+  "BalabanJ",
+  "TPSA",
+  "MolLogP",
+  "NumHDonors",
+  "NumHAcceptors",
+  "fr_Al_OH",
+  "fr_Ar_OH",
+  "fr_COO",
+  "fr_NH2",
+  "fr_NH1",
+  "fr_NH0",
+  "fr_amide",
+  "fr_ester",
+  "fr_ketone",
+  "fr_aldehyde",
+  "fr_ether",
+  "fr_nitro",
+  "fr_nitrile",
+  "NumAromaticRings",
+  "RingCount",
+  "FractionCSP3",
+  "NumRotatableBonds",
+  "n_double_CC",
+  "n_triple_CC",
+  "n_C",
+  "n_O",
+  "n_N",
+  "n_S",
+  "n_F",
+  "n_Cl",
+  "n_Br",
+  "n_I",
+  "n_B",
+  "family_alcohol/phenol",
+  "family_alkane",
+  "family_alkene/alkyne",
+  "family_amine",
+  "family_other"
+ ],
+ "family_columns": [
+  "family_alcohol/phenol",
+  "family_alkane",
+  "family_alkene/alkyne",
+  "family_amine",
+  "family_other"
+ ],
+ "data_sha256": {
+  "splits.csv": "85ab2862ec3506e3428bcccda258f3178cfcef5c87b0bbc5ee02077db8114d24",
+  "label_audit.csv": "4067f9fd14098f6209a5aa17a95501e11f1016fce346c1a366335e30942346a6"
+ },
+ "decision": {
+  "recipe": "ensemble",
+  "fallback_reasons": [],
+  "width_ratio_vs_xgboost": 0.854672915977682,
+  "min_p_width": 0.0,
+  "p_passes": {
+   "ensemble 20 K": {
+    "passes": true,
+    "largest_gap": 0.025245545828516125,
+    "brier_skill": 0.534738351649174,
+    "brier_skill_ci": [
+     0.5060681687574752,
+     0.5628432538090746
+    ]
+   },
+   "ensemble 40 K": {
+    "passes": true,
+    "largest_gap": 0.028716603454406187,
+    "brier_skill": 0.730324580844844,
+    "brier_skill_ci": [
+     0.7121889711459531,
+     0.7476574630295275
+    ]
+   },
+   "xgboost 20 K": {
+    "passes": true,
+    "largest_gap": 0.06415454207337923,
+    "brier_skill": 0.5230128369920868,
+    "brier_skill_ci": [
+     0.49688707293969187,
+     0.5472593601958733
+    ]
+   },
+   "xgboost 40 K": {
+    "passes": true,
+    "largest_gap": 0.078658626512495,
+    "brier_skill": 0.7240720050330791,
+    "brier_skill_ci": [
+     0.7069356860665592,
+     0.7394125140154326
+    ]
+   }
+  },
+  "similarity_threshold": 0.4,
+  "coverage_0.4_0.5_bin": 0.8807017543859649
+ },
+ "versions": {
+  "python": "3.11.16",
+  "numpy": "2.4.6",
+  "pandas": "3.0.6",
+  "scikit-learn": "1.9.1",
+  "xgboost": "3.2.0",
+  "rdkit": "2026.03.6"
+ },
+ "built": "2026-12-23"
+}

@@ -20,6 +20,13 @@ dependencies = [
 [project.optional-dependencies]
 # Chemical-language-model representations (requirements-lm.txt pins the versions)
 lm = ["transformers>=5.12", "safetensors", "huggingface_hub"]
+# The boiling-point assistant's MCP server (requirements-assistant.txt pins the versions)
+assistant = ["mcp>=2.4,<3"]
+# The assistant's end-to-end evaluation with a language model (scripts/evaluate_assistant_llm.py)
+assistant-eval = ["pydantic-ai-slim[openai,mcp]>=2.0", "pyyaml"]
+
+[project.scripts]
+boiling-point-mcp = "boiling_point.assistant.server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -27,3 +34,4 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+markers = ["assistant: needs the optional assistant extras (MCP SDK, PydanticAI); skipped without them"]
