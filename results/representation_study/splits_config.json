@@ -24,7 +24,109 @@
   "nested": true
  },
  "nist_min_subgroup": 30,
- "n_literature": 1250,
+ "n_literature": 1236,
  "n_nist_rows": 213,
- "n_nist_kept": 211
+ "n_nist_kept": 210,
+ "late_exclusions": {
+  "categories": [
+   "reduced-pressure value"
+  ],
+  "rule": "folds, mol_ids and learning-curve entries assigned on the measured set as audited when the splits were fixed; labels excluded later are then dropped (not re-split)",
+  "n_registered": 1250,
+  "n_dropped": 14,
+  "dropped": [
+   {
+    "mol_id": 140,
+    "cmpdname": "Octamylamine",
+    "fold_r0": 0
+   },
+   {
+    "mol_id": 356,
+    "cmpdname": "Hexaethylene glycol",
+    "fold_r0": 4
+   },
+   {
+    "mol_id": 363,
+    "cmpdname": "Didodecylamine",
+    "fold_r0": 2
+   },
+   {
+    "mol_id": 397,
+    "cmpdname": "1,2,3-Butanetriol",
+    "fold_r0": 3
+   },
+   {
+    "mol_id": 537,
+    "cmpdname": "1,8-Octanediol",
+    "fold_r0": 4
+   },
+   {
+    "mol_id": 569,
+    "cmpdname": "1,2-Heptanediol",
+    "fold_r0": 2
+   },
+   {
+    "mol_id": 572,
+    "cmpdname": "Tris(2-aminoethyl)amine",
+    "fold_r0": 1
+   },
+   {
+    "mol_id": 574,
+    "cmpdname": "N-Methyldioctylamine",
+    "fold_r0": 2
+   },
+   {
+    "mol_id": 581,
+    "cmpdname": "3,6,9,12,15,18-Hexaoxaicosane-1,20-diol",
+    "fold_r0": 1
+   },
+   {
+    "mol_id": 587,
+    "cmpdname": "Tris(2-methylallyl)amine",
+    "fold_r0": 3
+   },
+   {
+    "mol_id": 597,
+    "cmpdname": "3-Octyn-1-ol",
+    "fold_r0": 4
+   },
+   {
+    "mol_id": 683,
+    "cmpdname": "Non-3-yn-1-ol",
+    "fold_r0": 3
+   },
+   {
+    "mol_id": 799,
+    "cmpdname": "2-Butene-1,4-diol",
+    "fold_r0": 2
+   },
+   {
+    "mol_id": 986,
+    "cmpdname": "Nerolidol",
+    "fold_r0": 3
+   }
+  ]
+ },
+ "nist_structure_notes": [
+  {
+   "cmpdname": "9-Tricosene",
+   "structure_note": "stereo differs from NIST WebBook for NIST ID C27519024 (CCCCCCCC/C=C\\CCCCCCCCCCCCC); kept the PubChem name join's structure"
+  },
+  {
+   "cmpdname": "Butanediol",
+   "structure_note": "structure from NIST WebBook for NIST ID C110634; the PubChem name join gave CCCC(O)O"
+  },
+  {
+   "cmpdname": "Hexylene Glycol",
+   "structure_note": "stereo differs from NIST WebBook for NIST ID C107415 (C[C@H](O)CC(C)(C)O); kept the PubChem name join's structure"
+  },
+  {
+   "cmpdname": "d-Alaninol",
+   "structure_note": "stereo differs from NIST WebBook for NIST ID C35320231 (C[C@H](N)CO); kept the PubChem name join's structure"
+  },
+  {
+   "cmpdname": "Cyclooctatetraene",
+   "structure_note": "stereo differs from NIST WebBook for NIST ID C629209 (C1=C\\C=C/C=C\\C=C/1); kept the PubChem name join's structure"
+  }
+ ]
 }

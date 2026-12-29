@@ -9,9 +9,16 @@ spread between NIST measurements and the gap between our label and NIST can
 be measured. Written row by row to data/nist_noise_floor_lookups.csv and
 resumable. Respects NIST's 5-second crawl delay; not affiliated with NIST.
 
+Until December 2026 a search whose InChI NIST lists under several species
+(a result list rather than a compound page) was recorded as not_found;
+--redo-not-found searches those rows (and any error rows) again, in place,
+with the corrected lookup.
+
 Usage:
     python scripts/lookup_noise_floor.py
+    python scripts/lookup_noise_floor.py --redo-not-found
 """
+import argparse
 import csv
 import os
 
@@ -37,6 +44,12 @@ def draw_sample(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--redo-not-found", action="store_true",
+                        help="search again, in place, every compound recorded as not_found or error")
+    if parser.parse_args().redo_not_found:
+        nist_scraper.research_rows(OUT_CSV, statuses=("not_found", "error"))
+        return
     sample = draw_sample(pd.read_csv(SPLITS_CSV))
     done = set(pd.read_csv(OUT_CSV)["mol_id"]) if os.path.exists(OUT_CSV) else set()
     with open(OUT_CSV, "a", newline="") as f:

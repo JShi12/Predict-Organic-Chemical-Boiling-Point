@@ -1,6 +1,6 @@
 """Label audit: which boiling points are estimates or wrong?
 
-Four checks, none of which uses a model's predictions to decide:
+Five checks, none of which uses a model's predictions to decide:
 - Joback estimates: Joback & Reid's group-contribution method predicts
   Tb = 198.2 K + a fixed amount per structural group. A label that equals
   this sum to the hundredth of a kelvin was almost certainly computed, not
@@ -12,6 +12,11 @@ Four checks, none of which uses a model's predictions to decide:
   gets wrong by a large margin in the same direction (consistent
   disagreement only *nominates* compounds for checking; the evidence is the
   independent value).
+- Reduced-pressure values: a liquid's normal boiling point (at 760 mmHg)
+  is higher than its boiling point at any lower pressure, so a label at or
+  below a published boiling point measured at reduced pressure can't be a
+  normal boiling point. Most likely it *is* that reduced-pressure value,
+  with its pressure lost.
 - Stereoisomer consistency: labels for the same structure (ignoring
   stereochemistry) that differ by more than a tolerance. Enantiomers have
   identical boiling points, so a label that disagrees with its enantiomer
@@ -25,6 +30,8 @@ carbonyls, boron...).
 import numpy as np
 import pandas as pd
 from rdkit import Chem
+
+from .annotations import REDUCED_PRESSURE_MAX_MMHG
 
 JOBACK_INTERCEPT = 198.2
 # (name, SMARTS, Tb contribution in K) -- Joback & Reid (1987), non-ring groups
@@ -187,15 +194,61 @@ def stereoisomer_conflicts(df: pd.DataFrame, tolerance: float = 30.0, smiles_col
     return pd.DataFrame(rows, columns=["cmpdname", "label", "category", "evidence", "exclude"])
 
 
+def _published_text(r) -> str:
+    """'490.15 K at 4 mmHg (TCI)', or '373.15-374.15 K, pressure not stated (...)'."""
+    value = f"{r.t_low_k:.2f} K" if r.t_high_k == r.t_low_k else f"{r.t_low_k:.2f}-{r.t_high_k:.2f} K"
+    pressure = "pressure not stated" if pd.isna(r.pressure_mmhg) else f"at {r.pressure_mmhg:g} mmHg"
+    return f"{value} {pressure} ({r.source})"
+
+
+def _published_values(published: pd.DataFrame) -> pd.DataFrame:
+    """Rows with a parsed temperature, each distinct (compound, value, pressure, source) once."""
+    values = published.dropna(subset=["t_low_k"]).copy()
+    values["t_high_k"] = values["t_high_k"].fillna(values["t_low_k"])
+    return values.drop_duplicates(["cmpdname", "t_low_k", "t_high_k", "pressure_mmhg", "source"])
+
+
+def reduced_pressure_labels(df: pd.DataFrame, published: pd.DataFrame, tolerance: float = 2.0,
+                            max_pressure: float = REDUCED_PRESSURE_MAX_MMHG,
+                            label_col: str = "boiling_point_kelvin") -> pd.DataFrame:
+    """Labels at or below a published boiling point measured at reduced
+    pressure, with columns cmpdname, label, category, evidence, exclude.
+
+    Only values measured at or below `max_pressure` count: there a liquid
+    boils tens of kelvin below its normal boiling point, so a label no higher
+    than such a value plus `tolerance` (for values rounded to whole degrees)
+    can't be a normal boiling point. A range counts by its lower end.
+
+    published: one row per published value, with columns cmpdname, t_low_k,
+    t_high_k, pressure_mmhg (NaN if not stated) and source."""
+    values = _published_values(published).dropna(subset=["pressure_mmhg"])
+    values = values[values["pressure_mmhg"] <= max_pressure]
+    labels = df.set_index("cmpdname")[label_col]
+    values = values[values["cmpdname"].isin(labels.index)].assign(label=lambda v: v["cmpdname"].map(labels))
+    hits = values[values["label"] <= values["t_low_k"] + tolerance + 1e-9]   # 1e-9: float rounding at the edge
+    rows = []
+    for name, group in hits.groupby("cmpdname", sort=False):
+        cited = "; ".join(_published_text(r) for r in group.itertuples())
+        rows.append({"cmpdname": name, "label": group["label"].iloc[0], "category": "reduced-pressure value",
+                     "evidence": f"label is at or below a published boiling point at reduced pressure: {cited}",
+                     "exclude": True})
+    return pd.DataFrame(rows, columns=["cmpdname", "label", "category", "evidence", "exclude"])
+
+
 def build_label_audit(df: pd.DataFrame, nist_lookups: pd.DataFrame, known_errors: dict,
-                      nist_tolerance: float = 30.0, notes: dict | None = None) -> pd.DataFrame:
-    """One row per audited compound: category, evidence, and whether it is
-    excluded from the measured-labels dataset.
+                      nist_tolerance: float = 30.0, notes: dict | None = None,
+                      published: pd.DataFrame | None = None) -> pd.DataFrame:
+    """One row per audited compound: category, evidence, whether it is
+    excluded from the measured-labels dataset, and which checks exclude it
+    (excluded_by; empty if none).
 
     nist_lookups: NIST results for the model-flagged compounds (columns
     cmpdname, nist_tb). known_errors: {name: evidence} found earlier.
     notes: {name: evidence} appended to an already-flagged compound's
-    evidence without changing whether it is excluded."""
+    evidence without changing whether it is excluded.
+    published: published boiling points (see reduced_pressure_labels). They
+    drive the reduced-pressure check, and for every flagged compound that
+    stays in, they are appended to its evidence."""
     rows = []
     joback = joback_matches(df)
     for _, r in joback[joback["label_is_joback"]].iterrows():
@@ -224,10 +277,16 @@ def build_label_audit(df: pd.DataFrame, nist_lookups: pd.DataFrame, known_errors
     for name, evidence in known_errors.items():
         rows.append({"cmpdname": name, "label": labels.get(name, np.nan),
                      "category": "known data-entry error", "evidence": evidence, "exclude": True})
-    # Compare stereoisomers only among labels that survive the other checks
+    # Compare stereoisomers only among labels that survive the checks above
     already_excluded = {r["cmpdname"] for r in rows if r["exclude"]}
     rows.extend(stereoisomer_conflicts(df[~df["cmpdname"].isin(already_excluded)]).to_dict("records"))
+    # Added last, so every earlier check sees the same labels as before it existed
+    if published is not None:
+        rows.extend(reduced_pressure_labels(df, published).to_dict("records"))
     audit = pd.DataFrame(rows)
+    # Which checks exclude each compound (so a later check's exclusions can be told apart)
+    excluding = audit[audit["exclude"]].groupby("cmpdname")["category"].agg(lambda c: "; ".join(dict.fromkeys(c)))
+    audit["excluded_by"] = audit["cmpdname"].map(excluding).fillna("")
     # A compound can be caught by more than one check: keep one row, excluded if any check excludes it
     audit["exclude"] = audit.groupby("cmpdname")["exclude"].transform("max")
     audit["category"] = audit.groupby("cmpdname")["category"].transform(lambda c: "; ".join(dict.fromkeys(c)))
@@ -236,5 +295,11 @@ def build_label_audit(df: pd.DataFrame, nist_lookups: pd.DataFrame, known_errors
         if name not in set(audit["cmpdname"]):
             raise ValueError(f"note for {name!r}, which no audit check flagged")
         audit.loc[audit["cmpdname"] == name, "evidence"] += f"; {note}"
+    if published is not None:
+        values = _published_values(published)
+        for name, group in values[values["cmpdname"].isin(audit.loc[~audit["exclude"], "cmpdname"])].groupby(
+                "cmpdname"):
+            text = "; ".join(_published_text(r) for r in group.itertuples())
+            audit.loc[audit["cmpdname"] == name, "evidence"] += f"; published: {text}"
     return audit.drop_duplicates("cmpdname").sort_values(["exclude", "category", "cmpdname"],
                                                          ascending=[False, True, True]).reset_index(drop=True)

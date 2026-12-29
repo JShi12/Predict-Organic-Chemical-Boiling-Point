@@ -1,11 +1,12 @@
 """How much did stereoisomer leakage flatter the feature-study numbers?
 
 Runs the feature study's nested CV for the curated descriptors twice on the
-same 1,250 measured labels: on the feature study's ungrouped folds
+same measured labels: on the feature study's ungrouped folds
 (validation.outer_splits) and on the representation study's
 structure-grouped folds (results/representation_study/splits.csv). Same
-models, tuning and data; only the outer folds differ. (The committed
-results/feature_study_audited/ are on 1,251 labels, so they aren't reused.)
+models, tuning procedure and data. In the grouped run the inner tuning folds
+are grouped too, so stereoisomers never sit on both sides of either split;
+the ungrouped run is ungrouped at both levels, as the feature study is.
 
 Usage:
     python scripts/compare_grouped_splits.py
@@ -38,11 +39,13 @@ def main():
     folds = {"grouped": [(r, k, np.flatnonzero(splits[f"fold_r{r}"] != k), np.flatnonzero(splits[f"fold_r{r}"] == k))
                          for r in range(N_REPEATS) for k in range(N_SPLITS)],
              "ungrouped": validation.outer_splits(strat, N_SPLITS, N_REPEATS)}
+    inner_groups = {"grouped": splits["structure_group"].to_numpy(), "ungrouped": None}
     jobs = [(kind, name, split) for kind in folds for name in FEATURE_SETS for split in folds[kind]]
     results = Parallel(n_jobs=-1, verbose=5)(
         delayed(validation.run_outer_fold)(
-            feature_sets[name].to_numpy(dtype=float), y, strat, df["family"].to_numpy(), train, test, name, r, k)
-        for _, name, (r, k, train, test) in jobs)
+            feature_sets[name].to_numpy(dtype=float), y, strat, df["family"].to_numpy(), train, test, name, r, k,
+            groups=inner_groups[kind])
+        for kind, name, (r, k, train, test) in jobs)
     kinds = pd.Series([kind for kind, _, _ in jobs])
     both = pd.concat([
         validation.fold_metrics(pd.concat([results[i][0] for i in kinds.index[kinds == kind]], ignore_index=True),

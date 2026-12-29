@@ -1,256 +1,256 @@
 model,params,refit_fallbacks,feature_set,repeat,fold,train_rmse,test_rmse
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,0,0,31.747207156860135,29.654061273855167
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,0,0,10.056389233426026,17.890323656734413
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,0,0,13.898782995891054,18.40868519466635
-ensemble,,,old 12,0,0,15.777150028161826,18.1863130464319
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,0,0,24.103247945559026,25.18086086644382
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,0,0,5.384877798858718,17.360738134567324
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated,0,0,11.987471118803633,20.042855015198917
-ensemble,,,curated,0,0,12.15491238059318,17.567880381174415
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log),0,0,22.6897904909086,23.64712104362301
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),0,0,5.384877798858718,17.360738134567324
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated (log),0,0,12.780537650326705,20.00555660698976
-ensemble,,,curated (log),0,0,12.061305906169231,17.473558233166713
-xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.01}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}}",,curated (log),0,0,6.625374588749567,21.108114502714972
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,0,0,22.14748924653666,22.967092813694588
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,0,0,6.576401685062528,19.00206484953937
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,0,0,14.288471707322982,18.685997565064394
-ensemble,,,curated (log) + family,0,0,12.92795999778005,17.643343332150028
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,0,1,30.46090104605168,36.38319088533582
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,0,1,7.877034452873568,35.31630832336041
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,0,1,20.94653156110723,33.926952939041655
-ensemble,,,old 12,0,1,17.229771425654896,32.52455252056947
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,0,1,23.56925643390949,31.733859644825596
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,0,1,1.8264139207194225,36.122180670634116
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated,0,1,17.53428585666538,31.8153534575468
-ensemble,,,curated,0,1,12.92482693414334,31.068384032127376
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log),0,1,22.02237565013589,31.649445443210546
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),0,1,1.8264139207194225,36.122180670634116
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated (log),0,1,21.271776447180468,33.7326087468814
-ensemble,,,curated (log),0,1,12.975937266536196,30.741324158105332
-xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""alkane"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 300, ""model__min_child_weight"": 5, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}}",,curated (log),0,1,4.839341021036012,36.174551537252725
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log) + family,0,1,21.689063018157164,29.66543562574208
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,0,1,1.8039448531475217,36.13146492804673
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,0,1,19.78786843151106,31.511394187963433
-ensemble,,,curated (log) + family,0,1,12.66352771692823,30.501714322646983
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,0,2,31.714037180114243,29.608351658691596
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,0,2,9.747214826253883,23.487552443826583
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,0,2,19.22810048455763,24.07613211070236
-ensemble,,,old 12,0,2,17.646204192219418,23.562525953780415
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,0,2,24.052287690799925,25.208549318632638
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated,0,2,6.882214236954608,22.867710492369913
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated,0,2,17.219606227855348,20.217834542893034
-ensemble,,,curated,0,2,14.227229570823129,20.92539908073165
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log),0,2,22.777706026432515,23.560229609002246
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log),0,2,6.882214236954608,22.867710492369913
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated (log),0,2,18.03887320470841,23.301506745838225
-ensemble,,,curated (log),0,2,13.884837022493965,21.522393986596267
-xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.1}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}}",,curated (log),0,2,9.365815413104174,19.96474977919243
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log) + family,0,2,21.857566652399488,24.359825536139578
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,0,2,6.977609890158505,22.694297943857112
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",1.0,curated (log) + family,0,2,19.887065329041267,25.289059995707
-ensemble,,,curated (log) + family,0,2,13.987595203557058,22.543381623234488
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,0,3,31.238580071595567,31.75136446219454
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,0,3,9.19805930546319,20.18834002156993
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",1.0,old 12,0,3,17.526995043818335,20.196957582072663
-ensemble,,,old 12,0,3,16.74869716186554,21.285535701802306
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,0,3,24.212116566477935,24.459168483887183
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,0,3,5.394868593131684,19.726753881473083
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,0,3,18.188811874700683,22.1949811248327
-ensemble,,,curated,0,3,14.231695499413787,20.643160043787574
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),0,3,22.576003035715935,23.688144871436478
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),0,3,5.394868593131684,19.726753881473083
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),0,3,18.164907093355893,22.033142544099192
-ensemble,,,curated (log),0,3,13.60401528623833,20.16093043914698
-xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}}",,curated (log),0,3,6.155598305882663,20.479652129759845
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,0,3,21.975256384187926,23.29658535835906
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,0,3,5.556594733221507,19.776780367941697
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,0,3,41.70281887752515,38.38209894790204
-ensemble,,,curated (log) + family,0,3,18.431016896030645,22.35743714465473
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,0,4,29.84436068885495,39.04483183317618
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,0,4,9.36212303947264,30.775945664106853
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,0,4,25.005597391765523,33.616068969267666
-ensemble,,,old 12,0,4,18.63269334089543,30.894547968814077
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,0,4,23.392832961331347,30.35531213531433
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,0,4,4.4686734910705015,29.46738698393562
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated,0,4,16.64614195469489,30.697770919464897
-ensemble,,,curated,0,4,12.883334917948606,27.53403641209194
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log),0,4,22.668462661681094,26.04801085513405
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),0,4,4.4686734910705015,29.46738698393562
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),0,4,22.52312062019247,29.08387671726362
-ensemble,,,curated (log),0,4,14.36448844542956,25.575859114098535
-xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkane"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}}",,curated (log),0,4,8.793889296747155,30.90403759995126
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log) + family,0,4,21.834647124058893,26.496314773025713
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,0,4,4.538643108130527,29.64452418515096
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.01, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,0,4,24.295794885850768,35.66632114269525
-ensemble,,,curated (log) + family,0,4,14.560040314628216,26.998064175044515
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,1,0,30.79964550374927,33.12612926028665
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,old 12,1,0,10.5744734617393,21.72563868453703
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,1,0,17.024083114769986,17.734374410426486
-ensemble,,,old 12,1,0,16.868787941189407,21.202840945355895
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,1,0,24.007805499666237,24.995222535635982
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,1,0,4.253897066816417,22.294592126773587
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,1,0,12.136756895112699,17.99865149671728
-ensemble,,,curated,1,0,11.637798682506181,18.66671090638395
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),1,0,23.289403243783823,21.269054479198466
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),1,0,4.253897066816417,22.294592126773587
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),1,0,12.214102624704827,16.58698664239751
-ensemble,,,curated (log),1,0,11.538184632493957,16.995557557743503
-xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkane"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 300, ""model__min_child_weight"": 5, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}}",,curated (log),1,0,4.947552378020575,19.71527098876262
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,1,0,22.579718267626,20.88066839509487
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,1,0,4.166915013989035,21.729349858130433
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,1,0,13.374401970060909,16.78978989499631
-ensemble,,,curated (log) + family,1,0,11.732022670622282,16.971474604809952
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,1,1,32.07341577399968,27.919465717500426
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,1,1,9.785464288128507,21.132581323752337
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,1,1,19.09369453167083,21.59341640962041
-ensemble,,,old 12,1,1,17.587993761644178,20.59933189498912
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,1,1,24.419388180231916,23.484080404015458
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,1,1,4.293489728288829,24.87197226817797
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,1,1,20.167263704864755,24.245945716157944
-ensemble,,,curated,1,1,14.06810381815727,21.339614387094624
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log),1,1,23.039968652636116,22.505969127661388
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),1,1,4.293489728288829,24.87197226817797
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",1.0,curated (log),1,1,29.317721146048466,28.07749078773185
-ensemble,,,curated (log),1,1,15.719115157204268,20.70712504972185
-xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 3, ""model__learning_rate"": 0.01}}",,curated (log),1,1,10.053676479971465,20.39089118127972
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log) + family,1,1,22.304678938978167,22.203264362575695
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,1,1,4.431510809896684,25.033027130380358
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,1,1,20.357030871009666,20.778654742062294
-ensemble,,,curated (log) + family,1,1,13.87850086677155,20.574082773503424
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,1,2,29.2333802599759,40.085215624047464
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,old 12,1,2,10.808689918812796,38.0932156850034
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,old 12,1,2,17.169567783462085,29.27087490510428
-ensemble,,,old 12,1,2,16.48128227587083,33.09554369354693
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,1,2,21.860145896897397,35.441655168494286
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,1,2,4.435651026726761,34.79912117272103
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,1,2,19.133554792422704,31.499627893674386
-ensemble,,,curated,1,2,12.76228702879877,31.684439026992827
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),1,2,20.52881793102692,33.55054613278475
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),1,2,4.435651026726761,34.79912117272103
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),1,2,23.860937132319943,29.176235582020517
-ensemble,,,curated (log),1,2,13.728378173408297,30.52974103299097
-xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.01}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""alkene/alkyne"": {""model__n_estimators"": 300, ""model__min_child_weight"": 5, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 300, ""model__min_child_weight"": 5, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}}",,curated (log),1,2,10.793713132514448,36.075889788051654
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,1,2,20.11142385147612,32.04436279964621
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,1,2,4.087474025750442,35.589721902985154
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,1,2,15.541212384452058,37.56404513786008
-ensemble,,,curated (log) + family,1,2,11.487525252491846,33.68135106323529
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,1,3,32.192687170793356,27.37649215492166
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,1,3,7.473282509886434,20.57554618269908
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,old 12,1,3,21.26138493996058,20.41707031491128
-ensemble,,,old 12,1,3,17.368962015028725,19.38392915560839
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,1,3,24.490748883593575,23.36905330547991
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,1,3,3.8062560136676895,20.59160638639579
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated,1,3,23.326575440515835,29.23821902877793
-ensemble,,,curated,1,3,14.026020834069126,20.61245642644108
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),1,3,22.78557490440431,22.98091877771717
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),1,3,3.8062560136676895,20.59160638639579
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),1,3,22.12387636311155,26.735235065012255
-ensemble,,,curated (log),1,3,14.016372128466221,20.52034632469483
-xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.01}, ""alkane"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 300, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}}",,curated (log),1,3,6.717180171221881,25.316168428171835
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,1,3,22.20650803368183,22.55480426048941
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,1,3,3.897016908133877,20.82953915488454
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,1,3,18.964487246432245,22.688458047774713
-ensemble,,,curated (log) + family,1,3,13.270233441043654,19.730359626537407
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,1,4,31.194892192144685,31.578721386980398
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,1,4,9.356765665307362,21.990336465445296
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,1,4,24.45099582104829,24.625572708438646
-ensemble,,,old 12,1,4,18.845534493714727,22.623598097390527
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,1,4,24.884769112889153,21.80610332278463
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,1,4,3.6037255043827376,20.858119955072148
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated,1,4,18.77994492755976,19.78083097953557
-ensemble,,,curated,1,4,13.72322463077146,18.11558193686711
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),1,4,23.41961514643414,20.945505486165736
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),1,4,3.6037255043827376,20.858119955072148
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated (log),1,4,22.38694731279433,21.284097155739715
-ensemble,,,curated (log),1,4,14.252568448509765,18.299135676595974
-xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.01}, ""alkane"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 300, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.01}}",,curated (log),1,4,9.291770514775012,22.25198533440695
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,1,4,22.725444207254807,20.43966664547926
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,1,4,3.6552918583239866,21.24931932080154
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,1,4,17.879903126506257,18.19812623201982
-ensemble,,,curated (log) + family,1,4,13.417963851624947,17.89591302029413
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,2,0,31.36172409185208,31.185562497244113
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,2,0,8.717856951619611,24.286480582570032
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,2,0,15.788448452927444,18.837885152772813
-ensemble,,,old 12,2,0,15.910119443751249,21.726650101496574
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,2,0,24.413379251214984,23.483375885925422
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,2,0,3.3228349379167716,20.877697497672838
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,2,0,12.075686636740642,21.09585886158501
-ensemble,,,curated,2,0,11.556503071397543,19.886854893660164
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log),2,0,22.767742303246497,22.947592910659562
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),2,0,3.3228349379167716,20.877697497672838
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated (log),2,0,11.423419160494232,21.44568827041164
-ensemble,,,curated (log),2,0,10.843921894784925,19.940269667914933
-xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}}",,curated (log),2,0,4.178615223366865,24.260192770460332
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,2,0,22.247617834881947,22.13516482534222
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,2,0,3.413844256717465,20.78100398591235
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,2,0,11.184747677765795,20.96176112472545
-ensemble,,,curated (log) + family,2,0,10.759942381428122,19.611169764869544
-ridge,"{""regressor__model__alpha"": 1}",0.0,old 12,2,1,30.583416395158746,33.95467510991611
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,2,1,10.054528709220246,23.85961715059183
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,2,1,19.71928915463171,23.703238102346496
-ensemble,,,old 12,2,1,17.46261115952785,24.150552073677844
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,2,1,23.256298674124604,27.87417178785096
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated,2,1,7.041513065720153,24.56836927116713
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,2,1,16.836567853586512,26.29225212181806
-ensemble,,,curated,2,1,13.846138206167053,24.154279927041877
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log),2,1,21.918071050310324,26.155499937221162
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log),2,1,7.041513065720153,24.56836927116713
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated (log),2,1,15.892224165922853,25.574863225367036
-ensemble,,,curated (log),2,1,13.270755110848784,23.853102267769145
-xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.01}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.01}}",,curated (log),2,1,10.984568023611605,24.02720833819649
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,2,1,21.194069284679934,26.361002207965203
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,2,1,4.268403552361803,25.14309360653578
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,2,1,20.653168187359295,25.835833430160957
-ensemble,,,curated (log) + family,2,1,13.384836414128072,23.7975743167626
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,2,2,32.16903454972683,27.60753985793156
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,2,2,9.10752425005383,23.004322667388717
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,old 12,2,2,19.396929577816078,23.354656924657668
-ensemble,,,old 12,2,2,17.296385553382372,20.42105497839935
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,2,2,24.99574994456614,20.942057478472492
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,2,2,4.31270288800784,21.239409134780583
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,2,2,20.945808453877998,18.83106437498847
-ensemble,,,curated,2,2,14.939951023163166,17.323902919618238
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),2,2,23.595977996723118,20.016873908798697
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),2,2,4.31270288800784,21.239409134780583
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),2,2,21.829717682155078,23.63461465696996
-ensemble,,,curated (log),2,2,14.629394245043951,19.06281343997344
-xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.01}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""alkene/alkyne"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}}",,curated (log),2,2,7.586269857881721,20.96300787102589
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,2,2,22.90719492767031,19.418422990576154
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 7, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,2,2,4.260340244253526,21.410924524614302
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,2,2,19.877659543306706,20.399406765175552
-ensemble,,,curated (log) + family,2,2,13.75684494120449,17.507921505435096
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,2,3,29.908208724420476,37.985097025462096
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,2,3,8.641634992644196,33.44639728272467
-mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,2,3,22.386207563937912,42.6704610878521
-ensemble,,,old 12,2,3,18.035811296339553,35.76818430592396
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,2,3,23.06504343227356,31.854552795751612
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated,2,3,6.689822040045781,33.32856192220205
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,2,3,18.179414433193852,22.269939236115878
-ensemble,,,curated,2,3,14.404006029140211,27.267470339402582
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log),2,3,21.805976788180192,31.379349418689724
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log),2,3,6.689822040045781,33.32856192220205
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),2,3,18.63889151888871,23.04050978552755
-ensemble,,,curated (log),2,3,13.882478671853365,27.11033446346801
-xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.01}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.01}}",,curated (log),2,3,9.476306568673305,33.47445883387767
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log) + family,2,3,21.455289407544964,28.88834348036934
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,2,3,6.696915276737583,33.224840840540416
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,2,3,17.30814018050071,28.149563890936125
-ensemble,,,curated (log) + family,2,3,13.709033637923344,28.556583828080957
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,2,4,31.44936294864337,30.738464815831605
-xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,2,4,8.910968419045593,21.96089638445427
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,old 12,2,4,20.878912229477365,22.64187898652433
-ensemble,,,old 12,2,4,17.522934875109325,22.426935180730094
-ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,2,4,24.073162990749385,25.24098578157115
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.1}",0.0,curated,2,4,3.95492559477406,21.381342937584943
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated,2,4,19.54520178617159,23.690588954249925
-ensemble,,,curated,2,4,13.829404499422022,20.99982027945271
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),2,4,22.775245834502822,23.818543798015995
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.1}",0.0,curated (log),2,4,3.95492559477406,21.381342937584943
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),2,4,19.45286802995893,21.320552444068777
-ensemble,,,curated (log),2,4,13.41320006300041,19.520223630049866
-xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 3, ""model__learning_rate"": 0.01}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}}",,curated (log),2,4,12.114584601108609,20.756917127599024
-ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,2,4,22.107590423929526,23.188432901889186
-xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,2,4,3.942745786041837,21.23625612183321
-mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,2,4,20.662535150193168,25.630464040146116
-ensemble,,,curated (log) + family,2,4,13.702357612291998,20.864550640381175
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,0,0,26.392955387873943,30.198715350799006
+xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,0,0,7.348858753953649,18.147775153687963
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,0,0,10.4981157721211,14.314714731685344
+ensemble,,,old 12,0,0,12.348347603630765,17.086586231753543
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,0,0,19.215479754836775,19.120984958142557
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,0,0,3.253349891483934,17.009091019129492
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,0,0,9.035256658766908,13.207566347544338
+ensemble,,,curated,0,0,9.002720567485246,14.029459637005624
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),0,0,17.940532363729318,18.195285732767534
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),0,0,3.253349891483934,17.009091019129492
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),0,0,7.773032382533036,14.003989107740443
+ensemble,,,curated (log),0,0,8.17233353835399,14.055497543683112
+xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkane"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}}",,curated (log),0,0,3.264489957442318,16.81631454560604
+ridge,"{""regressor__model__alpha"": 10}",0.0,curated (log) + family,0,0,16.648949909694434,18.642201425784133
+xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 5, ""model__max_depth"": 7, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,0,0,3.7127589684839872,17.783482715715227
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,0,0,7.798677069168726,13.909041623734188
+ensemble,,,curated (log) + family,0,0,7.980008618236535,14.45494516433962
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,0,1,26.89871070835024,29.699685893671294
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,old 12,0,1,7.310785851624386,30.29166684786549
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""tanh""}",0.0,old 12,0,1,12.146910004280604,33.033916658282315
+ensemble,,,old 12,0,1,12.908814300492693,28.775741853391615
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,0,1,18.26138631760734,26.29596037291615
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated,0,1,4.491447114100113,27.347860217925266
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,0,1,9.163758443316187,30.050466903120338
+ensemble,,,curated,0,1,9.139600879435571,26.335252796696782
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),0,1,17.09124728450773,27.075455412952884
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log),0,1,4.491447114100113,27.347860217925266
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),0,1,8.729346403000445,22.972335540257784
+ensemble,,,curated (log),0,1,8.732281794386072,24.687142208791723
+xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.1}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}}",,curated (log),0,1,1.8248040608097278,29.005847859974708
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log) + family,0,1,16.325618802716853,23.120094919885236
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,0,1,4.325587343780381,27.38285428880616
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,0,1,8.22920868696652,26.160509195559268
+ensemble,,,curated (log) + family,0,1,8.296910888233716,24.438724849059366
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,0,2,27.501599515941635,25.419238839938817
+xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,0,2,6.958609398764461,18.00070595703456
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,old 12,0,2,10.569655777344884,15.617329360319747
+ensemble,,,old 12,0,2,12.501231836940098,16.811710437497325
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,0,2,19.285629527011018,19.00185658971521
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated,0,2,4.790850164648494,18.5027093256469
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,0,2,9.514898238803228,17.113532553061084
+ensemble,,,curated,0,2,9.585418771934519,16.422295493412378
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),0,2,17.749503428577025,18.80744994232825
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log),0,2,4.790850164648494,18.5027093256469
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated (log),0,2,9.09607519897258,17.222881171724076
+ensemble,,,curated (log),0,2,9.016302315848959,16.400772273540575
+xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.01}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}}",,curated (log),0,2,4.597350830693492,15.568272497029549
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,0,2,16.55715546987485,17.798399308542802
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,0,2,4.466849052224175,18.620463248791005
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,0,2,8.742264074379795,17.945132405628367
+ensemble,,,curated (log) + family,0,2,8.523837698673438,16.193554964722107
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,0,3,27.164957339351997,26.730751072013234
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,old 12,0,3,8.102287330876322,14.441253408900646
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,0,3,9.762008723491093,13.57940885724085
+ensemble,,,old 12,0,3,12.475023465531617,14.989942104558798
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,0,3,18.892999751665034,20.025567455469464
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,0,3,2.2643869690951215,13.718008698535987
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated,0,3,10.36303031208345,11.706954130700046
+ensemble,,,curated,0,3,9.174266102615684,12.674635258430014
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),0,3,17.721965768193325,18.784224835605322
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),0,3,2.2643869690951215,13.718008698535987
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),0,3,9.194081681575692,14.149367539636678
+ensemble,,,curated (log),0,3,8.48664252953534,13.157426377211614
+xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkane"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}}",,curated (log),0,3,2.236172164758586,13.384292185747647
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,0,3,16.618395416446035,17.384059767901864
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,0,3,2.263112004591783,13.468128357681072
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,0,3,8.519825264750803,12.180810914450918
+ensemble,,,curated (log) + family,0,3,7.9940013205565945,12.567470834940718
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,0,4,26.707417319327767,28.738351149622773
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,old 12,0,4,8.994587186333208,17.4811234375855
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,old 12,0,4,10.575353404716717,14.986442368378654
+ensemble,,,old 12,0,4,13.076184784379983,17.463464086036833
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,0,4,18.980100847169158,19.91434706750723
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated,0,4,5.591561157871321,16.59954700056826
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,0,4,9.646147428281425,17.963652186529416
+ensemble,,,curated,0,4,9.79656417520741,15.924145534265566
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log),0,4,18.0019735107934,17.68587063778269
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log),0,4,5.591561157871321,16.59954700056826
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),0,4,8.72711441349404,14.547000136373041
+ensemble,,,curated (log),0,4,9.276803563315825,14.21217468669799
+xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkane"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.01}}",,curated (log),0,4,4.503300885414153,18.35113909305199
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log) + family,0,4,16.848534805261043,16.608437692088614
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,0,4,5.613135751561319,16.397027096374195
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,0,4,8.444168855846922,15.298425661757433
+ensemble,,,curated (log) + family,0,4,8.864703136349782,13.796726322352615
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,1,0,25.522167306147978,33.9536467589056
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,old 12,1,0,7.557806127335456,32.44846468238926
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,1,0,10.710410615058125,21.721522285189614
+ensemble,,,old 12,1,0,12.256149123895234,26.760030043124075
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,1,0,17.628210773327726,29.130875311878928
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated,1,0,4.335419388368908,29.076457222586253
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,1,0,8.644227121938108,21.726514572443726
+ensemble,,,curated,1,0,8.680020833195687,25.283821438755506
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log),1,0,17.169965516660124,26.254363733290756
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log),1,0,4.335419388368908,29.076457222586253
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),1,0,8.807031295496845,21.916538458581552
+ensemble,,,curated (log),1,0,8.698894820885476,24.272965982083104
+xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.01}, ""alkane"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}}",,curated (log),1,0,5.751298789748999,32.008914169678064
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,1,0,16.460438407914193,22.53730590587752
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,1,0,4.3523841608765155,29.17202225782229
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""tanh""}",0.0,curated (log) + family,1,0,9.770442961165578,31.451550435112246
+ensemble,,,curated (log) + family,1,0,8.867672067434206,26.086813313655387
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,1,1,27.327971695502015,26.056356003907236
+xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,1,1,7.264139645807659,15.106118318131555
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,1,1,10.251630712417093,12.893342196483934
+ensemble,,,old 12,1,1,12.398330341958548,15.275661098110445
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,1,1,19.916163354029514,15.732211872643116
+xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,1,1,4.130268883108878,13.599470127261535
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,1,1,8.961871901415062,12.843018361785647
+ensemble,,,curated,1,1,9.435442734279656,12.020530892896614
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log),1,1,18.247085448577387,16.695993792404572
+xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),1,1,4.130268883108878,13.599470127261535
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),1,1,9.117495251728942,12.75513828491405
+ensemble,,,curated (log),1,1,9.096580731028897,12.417501588757753
+xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}}",,curated (log),1,1,3.7748856561755635,14.75198495413406
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log) + family,1,1,17.0483026009427,15.641554737752067
+xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,1,1,4.021716542634808,13.181375223391608
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,1,1,9.095962658797962,12.760503214644416
+ensemble,,,curated (log) + family,1,1,8.80385129117666,12.20052414303943
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,1,2,26.67353625651094,28.886345855069884
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,1,2,6.385300791798308,17.32027209194155
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,1,2,9.955538315903937,15.305809454906472
+ensemble,,,old 12,1,2,11.861693375621247,16.55195186563747
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,1,2,18.898647130376613,20.181457743081225
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,1,2,3.2644622661315483,15.330513162190567
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,1,2,8.579257277965844,15.018634642045019
+ensemble,,,curated,1,2,8.71417427481279,14.706737826540381
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log),1,2,17.8427399420503,18.34024921139664
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),1,2,3.2644622661315483,15.330513162190567
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),1,2,9.226180571268992,15.476698493955222
+ensemble,,,curated (log),1,2,8.755753795565054,14.685015508613944
+xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""alkene/alkyne"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 300, ""model__min_child_weight"": 5, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}}",,curated (log),1,2,4.043938487124731,15.757932087696933
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log) + family,1,2,16.610487415741282,17.513480038916395
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,1,2,3.1298595482562903,16.369963254041604
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,1,2,8.942221638036445,16.468827582186734
+ensemble,,,curated (log) + family,1,2,8.318409469456405,14.702625322398335
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,1,3,27.69835418186346,24.85751899893877
+xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,1,3,7.3083727027214955,14.092293027410937
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,1,3,9.628151134613061,13.73017761075015
+ensemble,,,old 12,1,3,12.396781624326168,14.271307767842156
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,1,3,19.224792524625084,18.98906438468563
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,1,3,2.250272363780005,15.192303353962277
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated,1,3,9.138248790742306,15.792727711897438
+ensemble,,,curated,1,3,8.854680588478002,13.882314175376347
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),1,3,17.84838405802905,18.456522068177605
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),1,3,2.250272363780005,15.192303353962277
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),1,3,8.317086685705808,17.146098730046788
+ensemble,,,curated (log),1,3,8.082087241332648,13.907376269668175
+xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkane"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}}",,curated (log),1,3,10.397020902935353,15.04256266650134
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log) + family,1,3,16.720098462122337,17.010859843167392
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,1,3,2.3263662487315937,15.184350983766524
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,1,3,9.02438830561277,16.329954369220076
+ensemble,,,curated (log) + family,1,3,8.207877140635526,13.899192375336549
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,1,4,27.451466207176715,25.77654962059591
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,old 12,1,4,7.784086487661008,19.978777583080475
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,old 12,1,4,10.56029040010114,16.636442715064515
+ensemble,,,old 12,1,4,12.766196461289006,18.03911236433718
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,1,4,18.733023313529124,21.312512459611945
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,1,4,1.8883881812955876,15.663356855066015
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,1,4,9.053332555784426,17.168397526288242
+ensemble,,,curated,1,4,8.550579699222693,16.03151792665349
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),1,4,17.39204539665753,20.40349967465117
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),1,4,1.8883881812955876,15.663356855066015
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),1,4,9.106622467496162,16.112950273192766
+ensemble,,,curated (log),1,4,8.260751967645442,15.641760335404902
+xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.01}, ""alkane"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}}",,curated (log),1,4,5.5573000395573535,18.413748270181433
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,1,4,16.058193677898682,19.7947922078055
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,1,4,1.9726409963816522,15.62491537535422
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,1,4,7.8982355480576745,17.814369423353895
+ensemble,,,curated (log) + family,1,4,7.496938165863695,15.853374723321284
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,2,0,27.697654473071907,24.66257930851786
+xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,2,0,7.591073484510801,13.496693672182376
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,2,0,9.927051537145093,13.321578632384911
+ensemble,,,old 12,2,0,12.567591064595803,14.44972502609752
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,2,0,19.81691137548221,16.206083020044407
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,2,0,2.406801830280745,13.587149335219637
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,2,0,9.407518683865797,14.777980985973207
+ensemble,,,curated,2,0,9.10239020178241,12.66474429116139
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log),2,0,18.458859320558293,15.730973875894412
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),2,0,2.406801830280745,13.587149335219637
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),2,0,8.391473370974603,14.13488680177155
+ensemble,,,curated (log),2,0,8.42617774369202,12.315592393120466
+xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.1}, ""alkane"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}}",,curated (log),2,0,10.169956465270985,15.099775628582714
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log) + family,2,0,17.33015985812375,14.344300102237078
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,2,0,2.42607446784217,13.926033109824695
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,2,0,8.342616364205245,17.2479388955262
+ensemble,,,curated (log) + family,2,0,8.19259348311981,12.962823053165911
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,2,1,26.559318335540144,31.31167159480877
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,old 12,2,1,7.516557274222113,31.183595050559582
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,old 12,2,1,10.411101296818023,18.411273112270877
+ensemble,,,old 12,2,1,12.351267884497702,24.246405435004068
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,2,1,17.968677514172292,27.801507373739536
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,2,1,1.6575134629846315,30.18410402179023
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,2,1,8.827102470551177,20.39657656629623
+ensemble,,,curated,2,1,8.24828528144436,23.79981981068897
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),2,1,17.108234942365513,26.50730932843986
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),2,1,1.6575134629846315,30.18410402179023
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),2,1,9.475773030259278,21.47514826916962
+ensemble,,,curated (log),2,1,8.242935759701393,24.522547645413415
+xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 300, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 300, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.01}}",,curated (log),2,1,4.331875413535163,31.598550997349946
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,2,1,16.359111977782327,22.71306211830604
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,2,1,1.6058744287993063,29.997337734225496
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,2,1,8.41736745052375,22.51496196435731
+ensemble,,,curated (log) + family,2,1,7.736592681771919,23.652809980032885
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,2,2,26.198500325810983,31.705486714012633
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,old 12,2,2,7.947548068408294,16.144089212361855
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,2,2,9.717972349558448,12.411187965195476
+ensemble,,,old 12,2,2,12.216572529287056,16.552841805712806
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,2,2,19.24153143419851,18.946486559051706
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated,2,2,4.421279003738562,14.872977959163766
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,2,2,8.955073702056294,12.538269017264073
+ensemble,,,curated,2,2,9.313861579151572,13.25023299916111
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log),2,2,17.48277388712437,18.94849637307075
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log),2,2,4.421279003738562,14.872977959163766
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.0001, ""regressor__model__activation"": ""relu""}",0.0,curated (log),2,2,8.761195371572951,13.519623574563363
+ensemble,,,curated (log),2,2,8.814808160665397,13.752420774801681
+xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}}",,curated (log),2,2,4.427323091893538,15.774833733708148
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,2,2,16.679536604951945,17.351617021361594
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,2,2,4.485648313094239,14.872321973058218
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,2,2,8.625469112775177,12.265154305741293
+ensemble,,,curated (log) + family,2,2,8.651024899066487,12.875333842471841
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,2,3,26.73279962764173,28.385984902439148
+xgboost,"{""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,old 12,2,3,7.571268276745766,16.444300260096007
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""adaptive"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,2,3,10.38736490612779,16.03657645593821
+ensemble,,,old 12,2,3,12.443298234690886,17.56955143415738
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,2,3,18.891140658372876,20.100212588718893
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated,2,3,2.8825476426328076,15.096233635282667
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,2,3,8.99602725410183,15.468832491574338
+ensemble,,,curated,2,3,8.830562477796152,14.739216337837476
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),2,3,17.965045464822435,17.995488644090003
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log),2,3,2.8825476426328076,15.096233635282667
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),2,3,8.302135077629899,14.906372089261852
+ensemble,,,curated (log),2,3,8.3986244827011,14.025151049301147
+xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkane"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.01}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}}",,curated (log),2,3,3.2573352158678444,16.54453092833848
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated (log) + family,2,3,16.57115797088378,17.664737199465726
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,2,3,2.8852033761619933,14.895655587036593
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.01, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,2,3,9.559111011006127,16.51104167725229
+ensemble,,,curated (log) + family,2,3,8.204246566766178,14.419649456114453
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,old 12,2,4,27.180490501061712,27.18645011601269
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,old 12,2,4,7.509506051078265,20.571681903378288
+mlp,"{""regressor__model__solver"": ""adam"", ""regressor__model__learning_rate_init"": 0.001, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,old 12,2,4,10.201689909311048,16.773869260330667
+ensemble,,,old 12,2,4,12.331587431988885,18.36775320384835
+ridge,"{""regressor__model__alpha"": 0.1}",0.0,curated,2,4,18.535997396847122,22.19591875478783
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated,2,4,4.488615998504857,19.156844461500242
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated,2,4,8.95708771888917,19.1361975846236
+ensemble,,,curated,2,4,9.03551281169706,18.28172104426662
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log),2,4,17.092040358986505,21.50181243794718
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log),2,4,4.488615998504857,19.156844461500242
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50, 20], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log),2,4,8.57016669426343,17.340041020327913
+ensemble,,,curated (log),2,4,8.574987709656732,17.515083002864007
+xgboost_per_family,"{""alcohol/phenol"": {""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}, ""alkane"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 5, ""model__learning_rate"": 0.1}, ""alkene/alkyne"": {""model__n_estimators"": 500, ""model__min_child_weight"": 5, ""model__max_depth"": 7, ""model__learning_rate"": 0.1}, ""amine"": {""model__n_estimators"": 300, ""model__min_child_weight"": 3, ""model__max_depth"": 7, ""model__learning_rate"": 0.1}}",,curated (log),2,4,2.5850419619036096,17.19628833214502
+ridge,"{""regressor__model__alpha"": 1}",0.0,curated (log) + family,2,4,15.72851166143272,21.08872315982114
+xgboost,"{""model__n_estimators"": 500, ""model__min_child_weight"": 3, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",0.0,curated (log) + family,2,4,4.428996876851417,19.138741232579438
+mlp,"{""regressor__model__solver"": ""sgd"", ""regressor__model__learning_rate_init"": 0.1, ""regressor__model__learning_rate"": ""constant"", ""regressor__model__hidden_layer_sizes"": [100, 50], ""regressor__model__alpha"": 0.01, ""regressor__model__activation"": ""relu""}",0.0,curated (log) + family,2,4,8.992988233657739,18.983480269283024
+ensemble,,,curated (log) + family,2,4,8.401966141496883,17.803325784783233

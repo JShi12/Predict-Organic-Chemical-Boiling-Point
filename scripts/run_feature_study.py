@@ -9,12 +9,19 @@ is reported too), tuned and fitted on all compounds.
 
 --audited repeats the study on measured labels only: it leaves out every
 compound that data/label_audit.csv (scripts/audit_labels.py) marks as
-excluded (Joback estimates, implausible or NIST-contradicted labels, known
-data-entry errors) and writes to results/feature_study_audited/.
+excluded (Joback estimates, implausible or NIST-contradicted labels,
+reduced-pressure values, known data-entry errors, stereoisomer conflicts)
+and writes to results/feature_study_audited/.
+
+--audited --exclude-flagged is a sensitivity check: it also leaves out the
+model-flagged labels the audit keeps because no check could show them
+wrong, and writes to results/feature_study_audited_no_flagged/ (no final
+model).
 
 Usage:
     python scripts/run_feature_study.py [--n-jobs -1]
     python scripts/run_feature_study.py --audited
+    python scripts/run_feature_study.py --audited --exclude-flagged
     python scripts/run_feature_study.py --smoke   # 2 folds x 1 repeat, tiny search, temp dir
 """
 import argparse
@@ -32,6 +39,7 @@ from boiling_point import data, descriptors, families, features, validation
 
 OUT_DIR = "results/feature_study"
 AUDITED_OUT_DIR = "results/feature_study_audited"
+NO_FLAGGED_OUT_DIR = "results/feature_study_audited_no_flagged"
 LABEL_AUDIT_CSV = "data/label_audit.csv"
 # Likely data-entry errors found by cross-referencing recurring outliers
 # (main notebook, Conclusions point 4): both ~90-100 K too low.
@@ -39,9 +47,13 @@ EXCLUDED = ["2,6-Nonadien-1-ol", "N-Methyldodecylamine"]
 PER_FAMILY_MIN = 100
 
 
-def load_study_data(audited: bool = False):
+def load_study_data(audited: bool = False, keep=(), exclude_flagged: bool = False):
     """Literature compounds (minus EXCLUDED, or minus every label the audit
-    excludes if audited) with family, hard-region flag, and the feature sets."""
+    excludes if audited) with family, hard-region flag, and the feature sets.
+    keep: audit-excluded names to keep anyway (build_representation_splits
+    uses it to rebuild the measured set as it was when its splits were fixed).
+    exclude_flagged: with audited, also leave out the model-flagged labels the
+    audit keeps (a sensitivity check)."""
     pubchem = data.load_pubchem_data("data/compound_property_from_PubChem.csv")
     literature = data.build_modelling_table(
         data.load_literature_data("data/compound_boiling_points_from_literature.xlsx"), pubchem)
@@ -50,7 +62,9 @@ def load_study_data(audited: bool = False):
     excluded = set(EXCLUDED)
     if audited:
         audit = pd.read_csv(LABEL_AUDIT_CSV)
-        excluded |= set(audit.loc[audit["exclude"], "cmpdname"])
+        excluded |= set(audit.loc[audit["exclude"], "cmpdname"]) - set(keep)
+        if exclude_flagged:
+            excluded |= set(audit.loc[audit["category"].str.contains("model-flagged, unverified"), "cmpdname"])
     df = literature[~literature["cmpdname"].isin(excluded)].reset_index(drop=True)
     df["family"] = families.assign_families(df["isosmiles"]).to_numpy()
     df["hard_region"] = features.in_hard_region(df).to_numpy()
@@ -73,12 +87,17 @@ def main():
     parser.add_argument("--n-iter", type=int, default=25)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--audited", action="store_true", help="measured labels only (see data/label_audit.csv)")
+    parser.add_argument("--exclude-flagged", action="store_true",
+                        help="with --audited: also leave out the model-flagged labels the audit keeps")
     args = parser.parse_args()
+    if args.exclude_flagged and not args.audited:
+        parser.error("--exclude-flagged needs --audited")
     n_splits, n_repeats, n_iter = (2, 1, 2) if args.smoke else (5, 3, args.n_iter)
-    out_dir = tempfile.mkdtemp() if args.smoke else (AUDITED_OUT_DIR if args.audited else OUT_DIR)
+    out_dir = (tempfile.mkdtemp() if args.smoke else NO_FLAGGED_OUT_DIR if args.exclude_flagged
+               else AUDITED_OUT_DIR if args.audited else OUT_DIR)
     os.makedirs(out_dir, exist_ok=True)
 
-    df, feature_sets = load_study_data(audited=args.audited)
+    df, feature_sets = load_study_data(audited=args.audited, exclude_flagged=args.exclude_flagged)
     strat = validation.stratification_labels(df["family"], n_splits)
     print(f"{len(df)} compounds; families: {df['family'].value_counts().to_dict()}")
     splits = validation.outer_splits(strat, n_splits, n_repeats)
@@ -111,6 +130,9 @@ def main():
     best = means["mae"].idxmin()
     rmse_best = means["rmse"].idxmin()
     print(f"winning recipe by MAE: {best}; by RMSE it would be {rmse_best}")
+    if args.exclude_flagged:
+        print(f"results written to {out_dir} (sensitivity check: no final model)")
+        return
     print(f"fitting the final model on all {len(df)} compounds")
     final, params = validation.fit_final_model(
         best[1], feature_sets[best[0]].to_numpy(dtype=float), df["boiling_point_kelvin"].to_numpy(),

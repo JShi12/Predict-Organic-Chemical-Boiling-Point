@@ -73,6 +73,8 @@ def test_build_label_audit_merges_checks_and_marks_exclusions():
     assert audit.loc["fine alcohol", "category"] == "NIST agrees"
     assert audit["exclude"].to_dict() == {"butane (Joback)": True, "bad decyne": True, "typo": True,
                                           "odd amine": False, "fine alcohol": False}
+    assert audit.loc["bad decyne", "excluded_by"] == "implausible hydrocarbon; contradicted by NIST"
+    assert audit.loc["odd amine", "excluded_by"] == ""
 
 
 @pytest.mark.parametrize("smiles, mirror", [
@@ -133,3 +135,50 @@ def test_build_label_audit_notes_add_evidence_without_changing_exclusion():
     assert not audit["exclude"].any()
     with pytest.raises(ValueError, match="no audit check flagged"):
         build_label_audit(df, nist, {}, notes={"unknown": "x"})
+
+
+def _published(rows):
+    return pd.DataFrame(rows, columns=["cmpdname", "t_low_k", "t_high_k", "pressure_mmhg", "source"])
+
+
+def test_reduced_pressure_labels_need_a_low_pressure_value_at_or_above_the_label():
+    from boiling_point.audit import reduced_pressure_labels
+    df = pd.DataFrame({"cmpdname": ["equal", "edge", "above", "high pressure", "no pressure", "range"],
+                       "boiling_point_kelvin": [490.15, 370.15, 380.0, 400.0, 300.0, 373.65]})
+    published = _published([
+        ("equal", 490.15, 490.15, 4.0, "TCI"),            # the label is the 4 mmHg value
+        ("edge", 368.15, 368.15, 14.0, "TCI"),            # exactly 2 K above: still caught
+        ("above", 368.15, 368.15, 14.0, "TCI"),           # 11.85 K above: not provable
+        ("high pressure", 399.0, 399.0, 700.0, "x"),     # near-atmospheric values don't count
+        ("no pressure", 310.0, 310.0, np.nan, "x"),      # pressure not stated
+        ("range", 373.15, 374.15, 7.0, "Merck Index"),   # a range counts by its lower end
+    ])
+
+    out = reduced_pressure_labels(df, published).set_index("cmpdname")
+
+    assert set(out.index) == {"equal", "edge", "range"}
+    assert out["exclude"].all() and (out["category"] == "reduced-pressure value").all()
+    assert "490.15 K at 4 mmHg (TCI)" in out.loc["equal", "evidence"]
+    assert "373.15-374.15 K at 7 mmHg (Merck Index)" in out.loc["range", "evidence"]
+
+
+def test_reduced_pressure_check_adds_to_earlier_checks_and_annotates_kept_labels():
+    from boiling_point.audit import build_label_audit
+    df = pd.DataFrame({"cmpdname": ["trans", "cis", "odd amine"],
+                       "isosmiles": ["OC/C=C/CO", "OC/C=C\\CO", "CCN(CC)CC"],
+                       "boiling_point_kelvin": [404.15, 508.15, 300.0]})
+    nist = pd.DataFrame({"cmpdname": ["odd amine"], "nist_tb": [None]})
+    published = _published([("trans", 404.7, 404.7, 12.0, "NIST"),
+                            ("odd amine", 280.0, 280.0, 8.0, "Fisher"),
+                            ("odd amine", 362.0, 362.0, 760.0, "HSDB")])
+
+    audit = build_label_audit(df, nist, {}, published=published).set_index("cmpdname")
+
+    # the earlier stereoisomer check still sees both labels; the new check excludes trans
+    assert audit.loc["trans", "category"] == "stereoisomer conflict, unverified; reduced-pressure value"
+    assert audit.loc["trans", "exclude"] and audit.loc["trans", "excluded_by"] == "reduced-pressure value"
+    assert audit.loc["cis", "category"] == "stereoisomer conflict, unverified" and not audit.loc["cis", "exclude"]
+    # a flagged label the rule can't prove wrong stays in, with the published values as evidence
+    assert not audit.loc["odd amine", "exclude"]
+    assert audit.loc["odd amine", "evidence"].endswith(
+        "; published: 280.00 K at 8 mmHg (Fisher); 362.00 K at 760 mmHg (HSDB)")

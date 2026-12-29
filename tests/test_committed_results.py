@@ -83,3 +83,22 @@ def test_fine_tuned_runs_use_the_same_test_sets(frozen_tests):
     for (task,), by_method in _key_sets(hc, ["task"], ["method", "seed"]).items():
         for keys in by_method.values():
             assert keys == frozen_tests[("familiar", task)]
+
+
+def test_splits_hold_only_measured_labels_and_keep_their_preregistered_folds():
+    import json
+    audit = pd.read_csv("data/label_audit.csv")
+    splits = pd.read_csv(R / "splits.csv", keep_default_na=False)
+    assert not set(splits["cmpdname"]) & set(audit.loc[audit["exclude"], "cmpdname"])
+    # Labels excluded after the splits were fixed were dropped, not re-split: every other
+    # compound keeps its mol_id, structure group, folds and learning-curve entries
+    before = pd.read_csv("results/before_label_corrections/representation_study/splits.csv", keep_default_na=False)
+    assert list(splits.columns) == list(before.columns)
+    merged = splits.merge(before, on="mol_id", suffixes=("", "_before"), validate="one_to_one")
+    assert len(merged) == len(splits)
+    for c in before.columns.drop("mol_id"):
+        assert (merged[c] == merged[f"{c}_before"]).all(), c
+    config = json.load(open(R / "splits_config.json"))
+    dropped = {d["cmpdname"] for d in config["late_exclusions"]["dropped"]}
+    assert dropped == set(before["cmpdname"]) - set(splits["cmpdname"])
+    assert config["late_exclusions"]["n_registered"] == len(before)
